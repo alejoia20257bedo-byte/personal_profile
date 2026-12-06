@@ -66,9 +66,22 @@
 header.soffit-header {
   position: relative;
   overflow: hidden;
+  min-block-size: clamp(440px, 68svh, 640px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(4.5rem, 10vh, 7rem);
   background: #062334;
   color: #ffffff;
+  text-align: center;
   border-block-end: 1px solid rgb(255 255 255 / 0.14);
+}
+
+header.soffit-header .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 header.soffit-header > #gl {
@@ -145,7 +158,7 @@ header.soffit-header :where(a:any-link, button, [tabindex="0"]):focus-visible {
    Selected Projects: 3D Cards Cascade
    ========================================================================== */
 #projects.projects-cascade {
-  height: 1180vh;
+  height: 680vh;
   position: relative;
   background: linear-gradient(180deg, #062334 0%, #041520 18%, #041520 100%);
   color: #f4f9fc;
@@ -291,7 +304,7 @@ header.soffit-header :where(a:any-link, button, [tabindex="0"]):focus-visible {
   inset: 0;
   border-radius: 22px;
   overflow: hidden;
-  will-change: transform, opacity;
+  backface-visibility: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   background-color: #062334;
@@ -411,18 +424,17 @@ header.soffit-header :where(a:any-link, button, [tabindex="0"]):focus-visible {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  backdrop-filter: blur(10px);
   font-variant-numeric: tabular-nums;
 }
 
 .cascade-pill--index {
-  background: rgba(4, 21, 32, 0.58);
+  background: rgba(4, 21, 32, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f4f9fc;
 }
 
 .cascade-pill--category {
-  background: rgba(6, 35, 52, 0.68);
+  background: rgba(6, 35, 52, 0.88);
   border: 1px solid rgba(127, 232, 160, 0.34);
   color: #7fe8a0;
 }
@@ -684,5 +696,566 @@ header.soffit-header :where(a:any-link, button, [tabindex="0"]):focus-visible {
   .cascade-card.is-revealed {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Skills & Competencies: Perspective "Icon Tide" + Filterable Catalog
+   ========================================================================== */
+#skills.skills-section {
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #041520 0%, #041520 68%, #062334 100%);
+  color: #f4f9fc;
+  padding: 5rem 1.5rem 5.75rem;
+}
+
+#skills.skills-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, 88%);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(43, 200, 232, 0.28) 32%,
+    rgba(127, 232, 160, 0.36) 50%,
+    rgba(43, 200, 232, 0.28) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.skills-svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skills-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* Section Header */
+.skills-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 1.5rem;
+}
+
+.skills-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.92rem;
+  border-radius: 999px;
+  background: #072030;
+  border: 1px solid rgba(79, 224, 216, 0.28);
+  color: #4fe0d8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.95rem;
+}
+
+.skills-heading {
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #f4f9fc;
+  margin: 0 0 0.85rem;
+}
+
+.skills-subtitle {
+  color: #8ba6b8;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-inline-size: 54ch;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+/* Level, Subtle-Perspective "Icon Tide" Stage (Zero mask-image / backdrop-filter overhead) */
+.icon-tide-stage {
+  position: relative;
+  max-width: 1120px;
+  height: 244px;
+  margin: 0 auto 2.25rem;
+  perspective: 1100px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.icon-tide-stage::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(
+      180deg,
+      #041520 0%,
+      rgba(4, 21, 32, 0.46) 16%,
+      transparent 38%,
+      transparent 80%,
+      rgba(4, 21, 32, 0.55) 92%,
+      #041520 100%
+    ),
+    linear-gradient(
+      90deg,
+      #041520 0%,
+      rgba(4, 21, 32, 0.76) 9%,
+      transparent 20%,
+      transparent 80%,
+      rgba(4, 21, 32, 0.76) 91%,
+      #041520 100%
+    );
+}
+
+.icon-tide-glow {
+  position: absolute;
+  inset: 8% 18% 8%;
+  background: radial-gradient(
+    56% 70% at 50% 56%,
+    rgba(43, 200, 232, 0.16) 0%,
+    rgba(43, 123, 232, 0.09) 48%,
+    transparent 78%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.icon-tide-plane {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  transform: rotateX(16deg) scale(1.02);
+  transform-origin: 50% 55%;
+}
+
+.tide-row {
+  display: flex;
+}
+
+.tide-row--1 {
+  opacity: 0.74;
+}
+
+.tide-row--2 {
+  opacity: 0.9;
+  margin-left: -41px;
+}
+
+.tide-row--3 {
+  opacity: 1;
+  margin-left: -12px;
+}
+
+@keyframes iconTideMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+.tide-track {
+  display: flex;
+  width: max-content;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation-name: iconTideMarquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+}
+
+.tide-row--1 .tide-track {
+  animation-duration: 26s;
+  animation-delay: -5s;
+}
+
+.tide-row--2 .tide-track {
+  animation-duration: 32s;
+  animation-delay: -14s;
+}
+
+.tide-row--3 .tide-track {
+  animation-duration: 29s;
+  animation-delay: -9s;
+}
+
+#skills.skills-section.is-offscreen .tide-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tide-track {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+.tide-set {
+  display: flex;
+  flex-shrink: 0;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.tide-tile {
+  --tile-rgb: 43, 200, 232;
+  --tile-color: #6fe0f7;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(90% 80% at 50% 0%, rgba(255, 255, 255, 0.11) 0%, transparent 60%),
+    radial-gradient(85% 85% at 50% 100%, rgba(var(--tile-rgb), 0.24) 0%, transparent 74%),
+    linear-gradient(180deg, #0d293d 0%, #071825 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 -8px 16px rgba(var(--tile-rgb), 0.16),
+    0 6px 14px -4px rgba(2, 9, 15, 0.72),
+    0 3px 0 #030e17;
+}
+
+.tide-tile--cobalt {
+  --tile-rgb: 43, 123, 232;
+  --tile-color: #74b2ff;
+}
+
+.tide-tile--cyan {
+  --tile-rgb: 43, 200, 232;
+  --tile-color: #5cdaf4;
+}
+
+.tide-tile--teal {
+  --tile-rgb: 79, 224, 216;
+  --tile-color: #67ebe3;
+}
+
+.tide-tile--mint {
+  --tile-rgb: 127, 232, 160;
+  --tile-color: #8ceea9;
+}
+
+.tide-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--tile-color);
+}
+
+/* Category Filter Bar */
+.skills-controls {
+  display: flex;
+  justify-content: center;
+  max-width: 1160px;
+  margin: 0 auto 2rem;
+}
+
+.skills-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.34rem;
+  border-radius: 999px;
+  background: #071c2b;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.skills-filter-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #8ba6b8;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.5rem 0.98rem;
+  min-block-size: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.44rem;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.skills-filter-pill:hover {
+  color: #f4f9fc;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.skills-filter-pill:focus-visible {
+  outline: 3px solid #4fe0d8;
+  outline-offset: 3px;
+}
+
+.skills-filter-pill.is-active,
+.skills-filter-pill[aria-pressed="true"] {
+  background: #f4f9fc;
+  color: #041520;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(2, 10, 16, 0.42);
+}
+
+.skills-filter-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #6c8a9e;
+  transition: color 0.16s ease;
+}
+
+.skills-filter-pill:hover .skills-filter-count {
+  color: #4fe0d8;
+}
+
+.skills-filter-pill.is-active .skills-filter-count,
+.skills-filter-pill[aria-pressed="true"] .skills-filter-count {
+  color: rgba(4, 21, 32, 0.65);
+}
+
+/* Competency Cards Grid (3 spacious columns on desktop -> clean 1-line/2-line headers, instant paint) */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.15rem;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.skill-card {
+  background: linear-gradient(180deg, #0a2233 0%, #071926 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  padding: 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: relative;
+  box-shadow:
+    0 10px 24px -14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.skill-card[hidden] {
+  display: none;
+}
+
+.skill-card:hover {
+  border-color: #4fe0d8;
+  background: linear-gradient(180deg, #0d2b40 0%, #092030 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Card Anatomy */
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.skill-card-badge-icon {
+  --badge-rgb: 43, 200, 232;
+  --badge-color: #5cdaf4;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(85% 85% at 50% 100%, rgba(var(--badge-rgb), 0.24) 0%, transparent 75%),
+    linear-gradient(180deg, #0e2a3f 0%, #071825 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 -5px 12px rgba(var(--badge-rgb), 0.16);
+}
+
+.skill-card-badge-icon--cobalt {
+  --badge-rgb: 43, 123, 232;
+  --badge-color: #74b2ff;
+}
+
+.skill-card-badge-icon--cyan {
+  --badge-rgb: 43, 200, 232;
+  --badge-color: #5cdaf4;
+}
+
+.skill-card-badge-icon--teal {
+  --badge-rgb: 79, 224, 216;
+  --badge-color: #67ebe3;
+}
+
+.skill-card-badge-icon--mint {
+  --badge-rgb: 127, 232, 160;
+  --badge-color: #8ceea9;
+}
+
+.skill-card-svg {
+  width: 21px;
+  height: 21px;
+  color: var(--badge-color);
+}
+
+.skill-card-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.skill-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f4f9fc;
+  margin: 0;
+}
+
+.skill-card-category {
+  font-size: 0.77rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #8ba6b8;
+}
+
+.skill-card-pill {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-left: auto;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #cde4f2;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.skill-card-body {
+  font-size: 0.885rem;
+  line-height: 1.56;
+  color: #8ba6b8;
+  margin: 0;
+  max-inline-size: none;
+}
+
+/* Mobile Responsiveness (<= 768px) */
+@media (max-width: 768px) {
+  #skills.skills-section {
+    padding: 3.75rem 1.15rem 4.25rem;
+  }
+
+  .skills-header {
+    margin-bottom: 1.1rem;
+  }
+
+  .skills-subtitle {
+    font-size: 0.94rem;
+  }
+
+  .icon-tide-stage {
+    height: 172px;
+    margin-bottom: 1.5rem;
+  }
+
+  .icon-tide-plane {
+    gap: 9px;
+  }
+
+  .tide-row--2 {
+    margin-left: -31px;
+  }
+
+  .tide-row--3 {
+    margin-left: -10px;
+  }
+
+  .tide-set {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .tide-tile {
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    border-radius: 13px;
+  }
+
+  .tide-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .skills-controls {
+    margin-bottom: 1.5rem;
+  }
+
+  .skills-filter-bar {
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    gap: 0.45rem;
+  }
+
+  .skills-filter-pill {
+    background: #081d2c;
+    border-color: rgba(255, 255, 255, 0.12);
+    padding: 0.48rem 0.88rem;
+    font-size: 0.82rem;
+  }
+
+  .skills-filter-pill.is-active,
+  .skills-filter-pill[aria-pressed="true"] {
+    background: #f4f9fc;
+    border-color: #f4f9fc;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
   }
 }

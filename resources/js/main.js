@@ -292,7 +292,13 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
       }
 
       const mouse = { x: 0, y: 0, ax: 0, ay: 0, tx: 0, ty: 0 };
+      let visible = true;
+      let glRafId = 0;
+      let prevT = performance.now();
+      let clock = 0;
+
       const aim = e => {
+        if (!visible) return;
         const rect = header.getBoundingClientRect();
         const w = Math.max(1, rect.width);
         const h = Math.max(1, rect.height);
@@ -303,15 +309,14 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
       window.addEventListener('pointermove', aim, { passive: true });
       window.addEventListener('pointerdown', aim, { passive: true });
 
-      let visible = true;
-      new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
-
-      let prevT = performance.now(), clock = 0;
       function frame(now) {
-        requestAnimationFrame(frame);
+        if (!visible || document.hidden) {
+          glRafId = 0;
+          return;
+        }
+        glRafId = requestAnimationFrame(frame);
         const raw = now - prevT;
         prevT = now;
-        if (!visible || document.hidden) return;
         const ms = raw > 50 ? 50 : raw < 4.167 ? 4.167 : raw;
         const s = ms > 36.7 ? 2.2 : ms * 0.06;
         clock += ms * 0.001;
@@ -329,9 +334,23 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
 
+      function ensureGlLoop() {
+        if (visible && !document.hidden && !glRafId) {
+          prevT = performance.now();
+          glRafId = requestAnimationFrame(frame);
+        }
+      }
+
+      new IntersectionObserver(es => {
+        visible = es[0].isIntersecting;
+        if (visible) ensureGlLoop();
+      }, { threshold: 0 }).observe(canvas);
+
+      document.addEventListener('visibilitychange', ensureGlLoop);
+
       applyConfig();
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      requestAnimationFrame(frame);
+      ensureGlLoop();
     } catch {
       // Fail silently and fall back to the #062334 CSS background on <header>
       canvas.style.opacity = '0';
@@ -376,14 +395,17 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
   let lastActiveIndex = -1;
   let currentActiveFloat = 0;
   let revealObserver = null;
+  const cardWasHidden = new Array(cards.length).fill(false);
 
   function clearInlineCardTransforms() {
-    cards.forEach((card) => {
+    cards.forEach((card, i) => {
       card.style.transform = '';
       card.style.opacity = '';
       card.style.zIndex = '';
       card.style.pointerEvents = '';
       card.style.visibility = '';
+      card.style.willChange = '';
+      cardWasHidden[i] = false;
     });
   }
 
@@ -490,11 +512,20 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
         pointerEvents = out > 0.4 ? 'none' : 'auto';
       }
 
-      card.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-      card.style.opacity = opacity.toFixed(3);
+      const isHidden = opacity <= 0.001;
+      if (isHidden && cardWasHidden[i] && !force) {
+        continue;
+      }
+      cardWasHidden[i] = isHidden;
+
+      card.style.willChange = isHidden ? 'auto' : 'transform, opacity';
+      card.style.transform = isHidden
+        ? 'none'
+        : `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      card.style.opacity = isHidden ? '0' : opacity.toFixed(3);
       card.style.zIndex = String(zIndex);
-      card.style.pointerEvents = pointerEvents;
-      card.style.visibility = opacity <= 0.001 ? 'hidden' : 'visible';
+      card.style.pointerEvents = isHidden ? 'none' : pointerEvents;
+      card.style.visibility = isHidden ? 'hidden' : 'visible';
     }
 
     // Scrubber dot & progress line (240px track)
@@ -525,20 +556,22 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
     }
   }
 
-  function tick() {
-    if (!stackedQuery.matches && isNearViewport) {
-      updateCascade(false);
-      rafId = requestAnimationFrame(tick);
-    } else {
-      rafId = 0;
+  function scheduleCascadeUpdate(force = false) {
+    if (stackedQuery.matches || !isNearViewport) return;
+    if (force) {
+      updateCascade(true);
+      return;
     }
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      if (!stackedQuery.matches && isNearViewport) {
+        updateCascade(false);
+      }
+    });
   }
 
-  function ensureLoop() {
-    if (!rafId && !stackedQuery.matches && isNearViewport) {
-      rafId = requestAnimationFrame(tick);
-    }
-  }
+  window.addEventListener('scroll', () => scheduleCascadeUpdate(false), { passive: true });
 
   function scrollToCardIndex(targetIndex, smooth = true) {
     if (stackedQuery.matches) return;
@@ -639,11 +672,10 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
       (entries) => {
         isNearViewport = entries[0].isIntersecting;
         if (isNearViewport) {
-          updateCascade(true);
-          ensureLoop();
+          scheduleCascadeUpdate(true);
         }
       },
-      { rootMargin: '300px 0px 300px 0px', threshold: 0 }
+      { rootMargin: '200px 0px 200px 0px', threshold: 0 }
     ).observe(wrapper);
   }
 
@@ -660,7 +692,6 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
     } else {
       teardownMobileReveal();
       updateCascade(true);
-      ensureLoop();
     }
   }
 
@@ -669,10 +700,120 @@ document.querySelectorAll('#navbarNav .nav-link').forEach((link) => {
   window.addEventListener(
     'resize',
     () => {
-      if (!stackedQuery.matches) updateCascade(true);
+      if (!stackedQuery.matches) scheduleCascadeUpdate(true);
     },
     { passive: true }
   );
 
   applyLayoutMode();
+})();
+
+// Skills & Competencies: Constant Viewport Icon Tide + Instant Category Filtering
+(() => {
+  const section = document.getElementById('skills');
+  if (!section) return;
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 1. Keep Icon Tide moving constantly whenever near/in viewport; sleep only when far offscreen
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver(
+      (entries) => {
+        const inRange = entries[0].isIntersecting;
+        section.classList.toggle('is-offscreen', !inRange);
+      },
+      { rootMargin: '600px 0px 600px 0px', threshold: 0 }
+    ).observe(section);
+  }
+
+  // 2. Interactive Category Filter Pills
+  const filterButtons = Array.from(section.querySelectorAll('.skills-filter-pill'));
+  const cards = Array.from(section.querySelectorAll('.skill-card'));
+  const statusEl = document.getElementById('skillsFilterStatus');
+
+  if (!filterButtons.length || !cards.length) return;
+
+  // Synchronize pill counts with DOM cards
+  filterButtons.forEach((btn) => {
+    const filterKey = btn.dataset.filter || 'all';
+    const countEl = btn.querySelector('.skills-filter-count');
+    if (!countEl) return;
+    const count =
+      filterKey === 'all'
+        ? cards.length
+        : cards.filter((card) => card.dataset.category === filterKey).length;
+    countEl.textContent = String(count);
+  });
+
+  let activeFilter = 'all';
+  const activeAnimations = new WeakMap();
+
+  function applyFilter(nextFilter, announce = true) {
+    if (nextFilter === activeFilter) return;
+    activeFilter = nextFilter;
+
+    let activeLabel = 'All';
+    filterButtons.forEach((btn) => {
+      const isMatch = (btn.dataset.filter || 'all') === nextFilter;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      if (isMatch) {
+        const labelSpan = btn.querySelector('span:first-child');
+        if (labelSpan) activeLabel = labelSpan.textContent.trim();
+      }
+    });
+
+    const canAnimate =
+      !reducedMotionQuery.matches && typeof Element.prototype.animate === 'function';
+
+    let visibleCount = 0;
+    const newlyShown = [];
+
+    cards.forEach((card) => {
+      const running = activeAnimations.get(card);
+      if (running) {
+        running.cancel();
+        activeAnimations.delete(card);
+      }
+      const matches = nextFilter === 'all' || card.dataset.category === nextFilter;
+      const wasHidden = card.hidden;
+      card.hidden = !matches;
+      if (matches) {
+        visibleCount++;
+        if (wasHidden) newlyShown.push(card);
+      }
+    });
+
+    if (canAnimate && newlyShown.length) {
+      newlyShown.forEach((card, idx) => {
+        const anim = card.animate(
+          [
+            { opacity: 0, transform: 'translateY(6px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          {
+            duration: 170,
+            delay: Math.min(idx * 15, 75),
+            easing: 'ease-out',
+            fill: 'backwards'
+          }
+        );
+        activeAnimations.set(card, anim);
+      });
+    }
+
+    if (announce && statusEl) {
+      const noun = visibleCount === 1 ? 'competency' : 'competencies';
+      statusEl.textContent =
+        nextFilter === 'all'
+          ? `Showing all ${visibleCount} ${noun}.`
+          : `Showing ${visibleCount} ${noun} in ${activeLabel}.`;
+    }
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter || 'all', true);
+    });
+  });
 })();
