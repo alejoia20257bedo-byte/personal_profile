@@ -34,20 +34,10 @@
     outline-offset: 3px;
   }
 
-  /* Custom Hero & Portrait */
+  /* Custom Hero */
   .hero-section {
     background: linear-gradient(180deg, #ffffff 0%, var(--surface-subtle) 100%);
     border-block-end: 1px solid var(--border-color);
-  }
-
-  .profile-avatar {
-    inline-size: min(14rem, 60dvw);
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 1rem;
-    border: 4px solid #ffffff;
-    box-shadow: 0 12px 28px -8px rgb(15 23 42 / 0.15);
   }
 
   /* Custom Card & Badge Refinements */
@@ -69,5 +59,630 @@
     font-weight: 600;
     font-size: 0.875rem;
     padding: 0.5rem 0.875rem;
+  }
+}
+
+/* Soffit WebGL2 Header (unlayered to cleanly override Bootstrap component defaults) */
+header.soffit-header {
+  position: relative;
+  overflow: hidden;
+  background: #062334;
+  color: #ffffff;
+  border-block-end: 1px solid rgb(255 255 255 / 0.14);
+}
+
+header.soffit-header > #gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+header.soffit-header > :not(#gl),
+header.soffit-header :is(h1, p, .badge, .btn, a, nav) {
+  position: relative;
+  z-index: 1;
+}
+
+header.soffit-header h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgb(6 35 52 / 0.48);
+}
+
+header.soffit-header .hero-lead {
+  color: #f1f5f9;
+  text-shadow: 0 1px 12px rgb(6 35 52 / 0.55);
+}
+
+header.soffit-header .hero-lead strong {
+  color: #ffffff;
+}
+
+header.soffit-header .hero-badge {
+  background-color: rgb(6 35 52 / 0.62);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  backdrop-filter: blur(6px);
+}
+
+header.soffit-header .hero-btn-primary {
+  background-color: #1d4ed8;
+  border-color: rgb(255 255 255 / 0.32);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgb(6 35 52 / 0.4);
+}
+
+header.soffit-header .hero-btn-primary:hover,
+header.soffit-header .hero-btn-primary:focus-visible {
+  background-color: #1e40af;
+  border-color: rgb(255 255 255 / 0.55);
+  color: #ffffff;
+}
+
+header.soffit-header .hero-btn-outline {
+  background-color: rgb(6 35 52 / 0.42);
+  border-color: rgb(255 255 255 / 0.85);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+header.soffit-header .hero-btn-outline:hover,
+header.soffit-header .hero-btn-outline:focus-visible {
+  background-color: rgb(6 35 52 / 0.72);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+header.soffit-header :where(a:any-link, button, [tabindex="0"]):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Selected Projects: 3D Cards Cascade
+   ========================================================================== */
+#projects.projects-cascade {
+  height: 1180vh;
+  position: relative;
+  background: linear-gradient(180deg, #062334 0%, #041520 18%, #041520 100%);
+  color: #f4f9fc;
+}
+
+.cascade-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(340px, 440px) 110px;
+  max-width: 1240px;
+  margin: 0 auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem;
+}
+
+.cascade-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42rem 28rem at 54% 48%, rgba(43, 200, 232, 0.11), transparent 70%),
+    radial-gradient(32rem 24rem at 18% 55%, rgba(43, 123, 232, 0.09), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cascade-intro,
+.cascade-deck,
+.cascade-rail {
+  position: relative;
+  z-index: 1;
+}
+
+/* Left Column: Editorial Intro */
+.cascade-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4fe0d8;
+  margin-bottom: 1rem;
+}
+
+.cascade-eyebrow-rule {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2bc8e8 0%, #7fe8a0 100%);
+}
+
+.cascade-heading {
+  font-size: clamp(2.4rem, 4.2vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.15rem;
+}
+
+.cascade-heading-solid {
+  display: block;
+  color: #f4f9fc;
+}
+
+.cascade-heading-gradient {
+  display: block;
+  background: linear-gradient(135deg, #2b7be8 0%, #2bc8e8 50%, #7fe8a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.cascade-description {
+  color: #9cb8c9;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-inline-size: 34ch;
+  margin: 0 0 1.75rem;
+}
+
+.cascade-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(6, 35, 52, 0.68);
+  border: 1px solid rgba(79, 224, 216, 0.35);
+  color: #f4f9fc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.cascade-cta:hover,
+.cascade-cta:focus-visible {
+  background: rgba(10, 49, 73, 0.88);
+  border-color: rgba(127, 232, 160, 0.72);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(43, 200, 232, 0.28);
+  transform: translateY(-1px);
+}
+
+.cascade-cta-arrow {
+  color: #7fe8a0;
+  transition: transform 0.2s ease;
+}
+
+.cascade-cta:hover .cascade-cta-arrow,
+.cascade-cta:focus-visible .cascade-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Center Column: 3D Perspective Card Deck */
+.cascade-deck {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  margin-top: 2.25rem;
+}
+
+.cascade-deck-inner {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  transform-style: flat;
+}
+
+.cascade-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  will-change: transform, opacity;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background-color: #062334;
+  color: #f4f9fc;
+  text-decoration: none;
+  display: block;
+  transform-origin: 50% 15%;
+  transition: border-color 0.25s ease;
+}
+
+.cascade-card:hover,
+.cascade-card:focus-visible {
+  border-color: rgba(79, 224, 216, 0.52);
+  color: #f4f9fc;
+}
+
+.cascade-card:focus-visible,
+.cascade-cta:focus-visible,
+.cascade-track-hit:focus-visible {
+  outline: 3px solid #4fe0d8;
+  outline-offset: 4px;
+}
+
+/* Generative Art Backdrops (Layered Radial + Conic Gradients + SVG Mesh) */
+.cascade-card-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cascade-art-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mix-blend-mode: screen;
+}
+
+.cascade-card--01 .cascade-card-art {
+  background:
+    radial-gradient(120% 85% at 82% 18%, rgba(43, 200, 232, 0.52) 0%, transparent 58%),
+    radial-gradient(95% 75% at 15% 28%, rgba(43, 123, 232, 0.58) 0%, transparent 62%),
+    conic-gradient(from 205deg at 65% 34%, #062334 0deg, #1b5fc9 95deg, #2bc8e8 185deg, #062334 360deg);
+}
+
+.cascade-card--02 .cascade-card-art {
+  background:
+    radial-gradient(110% 80% at 50% 18%, rgba(127, 232, 160, 0.42) 0%, transparent 56%),
+    radial-gradient(95% 75% at 85% 36%, rgba(79, 224, 216, 0.46) 0%, transparent 60%),
+    conic-gradient(from 160deg at 50% 36%, #051c2c 0deg, #0c6b78 110deg, #2bc8e8 210deg, #051c2c 360deg);
+}
+
+.cascade-card--03 .cascade-card-art {
+  background:
+    radial-gradient(105% 80% at 76% 22%, rgba(109, 93, 252, 0.52) 0%, transparent 58%),
+    radial-gradient(95% 75% at 20% 34%, rgba(43, 200, 232, 0.45) 0%, transparent 60%),
+    conic-gradient(from 220deg at 62% 32%, #07162c 0deg, #3c3ca8 105deg, #2b7be8 205deg, #07162c 360deg);
+}
+
+.cascade-card--04 .cascade-card-art {
+  background:
+    radial-gradient(115% 80% at 84% 16%, rgba(127, 232, 160, 0.45) 0%, transparent 55%),
+    radial-gradient(95% 80% at 18% 24%, rgba(43, 123, 232, 0.52) 0%, transparent 62%),
+    conic-gradient(from 190deg at 56% 30%, #052030 0deg, #1659b8 110deg, #4fe0d8 215deg, #052030 360deg);
+}
+
+.cascade-card--05 .cascade-card-art {
+  background:
+    radial-gradient(110% 80% at 62% 20%, rgba(99, 102, 241, 0.48) 0%, transparent 56%),
+    radial-gradient(100% 75% at 24% 30%, rgba(79, 224, 216, 0.46) 0%, transparent 60%),
+    conic-gradient(from 175deg at 50% 32%, #071932 0deg, #2948b8 115deg, #4fe0d8 225deg, #071932 360deg);
+}
+
+.cascade-card--06 .cascade-card-art {
+  background:
+    radial-gradient(115% 85% at 78% 20%, rgba(79, 224, 216, 0.5) 0%, transparent 56%),
+    radial-gradient(95% 75% at 20% 25%, rgba(127, 232, 160, 0.36) 0%, transparent 58%),
+    conic-gradient(from 210deg at 58% 34%, #062334 0deg, #1e62c4 105deg, #2bc8e8 205deg, #062334 360deg);
+}
+
+.cascade-card-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 21, 32, 0.34) 0%,
+    rgba(4, 21, 32, 0.1) 28%,
+    rgba(4, 21, 32, 0.74) 58%,
+    rgba(3, 14, 23, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+/* Card Content Layout */
+.cascade-card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.55rem 1.5rem;
+}
+
+.cascade-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.cascade-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.76rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  font-variant-numeric: tabular-nums;
+}
+
+.cascade-pill--index {
+  background: rgba(4, 21, 32, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f4f9fc;
+}
+
+.cascade-pill--category {
+  background: rgba(6, 35, 52, 0.68);
+  border: 1px solid rgba(127, 232, 160, 0.34);
+  color: #7fe8a0;
+}
+
+.cascade-card-bottom {
+  margin-top: auto;
+}
+
+.cascade-micro-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4fe0d8;
+  margin-bottom: 0.38rem;
+}
+
+.cascade-card-title {
+  font-size: clamp(1.5rem, 2.1vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: #f4f9fc;
+  margin: 0 0 0.58rem;
+}
+
+.cascade-card-summary {
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: #c7dde9;
+  max-inline-size: none;
+  margin: 0 0 1.05rem;
+}
+
+.cascade-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cascade-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  padding: 0;
+  margin: 0;
+}
+
+.cascade-tags li {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #dcf1fa;
+  background: rgba(43, 200, 232, 0.14);
+  border: 1px solid rgba(79, 224, 216, 0.24);
+  border-radius: 6px;
+  padding: 0.18rem 0.52rem;
+}
+
+.cascade-view-code {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7fe8a0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cascade-card:hover .cascade-view-code,
+.cascade-card:focus-visible .cascade-view-code {
+  color: #a9f5c0;
+  transform: translateX(3px);
+}
+
+/* Right Column: Live Counter & Vertical Scrubber */
+.cascade-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: end;
+  width: 100%;
+  user-select: none;
+}
+
+.cascade-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.cascade-counter-active {
+  color: #f4f9fc;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cascade-counter-total {
+  color: #7a9bb0;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cascade-scrubber-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.cascade-track-hit {
+  position: relative;
+  height: 240px;
+  width: 28px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.cascade-track {
+  position: relative;
+  width: 2px;
+  height: 240px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.cascade-track-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #2b7be8 0%, #4fe0d8 100%);
+  border-radius: 999px;
+}
+
+.cascade-track-dot {
+  --dot-y: 0px;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4fe0d8;
+  box-shadow: 0 0 12px #2bc8e8, 0 0 22px rgba(79, 224, 216, 0.65);
+  transform: translate3d(-50%, calc(var(--dot-y) - 50%), 0);
+  will-change: transform;
+  transition: transform 0.08s ease-out;
+}
+
+.cascade-track-hit:hover .cascade-track-dot {
+  transform: translate3d(-50%, calc(var(--dot-y) - 50%), 0) scale(1.25);
+}
+
+.cascade-rail-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ab0c5;
+  max-height: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Compact Desktop Fit (769px – 900px) so 3 columns never overflow horizontally */
+@media (min-width: 769px) and (max-width: 900px) {
+  .cascade-stage {
+    grid-template-columns: minmax(210px, 1fr) minmax(320px, 400px) 90px;
+    gap: 1.25rem;
+    padding: 0 1.25rem;
+  }
+}
+
+/* Mobile (<= 768px) & Reduced-Motion Fallback */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  #projects.projects-cascade {
+    height: auto;
+    padding: 4rem 1.25rem;
+  }
+
+  .cascade-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.5rem;
+    max-width: 680px;
+    padding: 0;
+  }
+
+  .cascade-description {
+    max-inline-size: 52ch;
+  }
+
+  .cascade-deck {
+    height: auto;
+    perspective: none;
+    transform-style: flat;
+    margin-top: 0;
+  }
+
+  .cascade-deck-inner {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    perspective: none;
+  }
+
+  .cascade-card {
+    position: relative;
+    inset: auto;
+    min-height: 360px;
+    will-change: auto;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .cascade-card-content {
+    min-height: 360px;
+  }
+
+  .cascade-rail {
+    display: none;
+  }
+}
+
+/* Subtle Scroll-Reveal on Mobile Touch Viewports (when motion is allowed) */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cascade-card.reveal-pending {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .cascade-card.reveal-ready {
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+  }
+
+  .cascade-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

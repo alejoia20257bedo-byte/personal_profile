@@ -37,7 +37,7 @@
                         <a class="nav-link fw-medium" href="#about">About me</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-medium" href="./projects.html">Projects</a>
+                        <a class="nav-link fw-medium" href="#projects">Projects</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fw-medium" href="#contact">Contact</a>
@@ -48,36 +48,25 @@
     </nav>
 
     <!-- Header / Hero Section -->
-    <header class="hero-section py-5">
-        <div class="container py-md-3">
-            <div class="row align-items-center g-4">
-                <div class="col-md-7 text-center text-md-start">
-                    <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary fw-semibold px-3 py-2 mb-3">
-                        Software Developer
-                    </span>
-                    <h1 class="display-5 fw-bold mb-2">Alejandro Bedoya</h1>
-                    <p class="lead text-secondary mb-4">I am a <strong>software developer</strong></p>
-                    <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
-                        <a href="./projects.html" class="btn btn-primary px-4">My Projects</a>
-                        <a href="https://github.com/alejoia20257bedo-byte" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary px-4">My GitHub</a>
-                    </div>
-                </div>
-                <div class="col-md-5 text-center">
-                    <img src="./resources/images/IMG_3726.JPG"
-                         alt="Portrait of Alejandro Bedoya"
-                         class="profile-avatar img-fluid"
-                         width="3744"
-                         height="5616"
-                         fetchpriority="high">
-                </div>
+    <header class="hero-section soffit-header py-5">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="container py-md-3 hero-content text-center text-md-start">
+            <span class="badge rounded-pill hero-badge fw-semibold px-3 py-2 mb-3">
+                Software Developer
+            </span>
+            <h1 class="display-5 fw-bold text-white mb-2">Alejandro Bedoya</h1>
+            <p class="lead hero-lead mb-4">I am a <strong>software developer</strong></p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+                <a href="#projects" class="btn btn-primary hero-btn-primary px-4">My Projects</a>
+                <a href="https://github.com/alejoia20257bedo-byte" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light hero-btn-outline px-4">My GitHub</a>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main id="content" class="container my-5 flex-grow-1" tabindex="-1">
+    <main id="content" class="flex-grow-1" tabindex="-1">
         <!-- About Me Section -->
-        <section id="about" class="mb-5">
+        <section id="about" class="container my-5">
             <h2 class="h3 fw-bold mb-4 pb-2 border-bottom">About me</h2>
 
             <div class="row g-4">
@@ -123,6 +112,851 @@
                                 <li class="list-group-item px-0 border-bottom-0 pb-0">Italian (beginner)</li>
                             </ul>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Projects: 3D Cards Cascade -->
+        <section id="projects" class="projects-cascade" aria-labelledby="projects-heading">
+            <div class="cascade-stage">
+                <!-- Left Column: Pinned Editorial Intro -->
+                <div class="cascade-intro">
+                    <div class="cascade-eyebrow">
+                        <span class="cascade-eyebrow-rule" aria-hidden="true"></span>
+                        <span>PORTFOLIO &middot; VOL. 01</span>
+                    </div>
+                    <h2 id="projects-heading" class="cascade-heading">
+                        <span class="cascade-heading-solid">Selected</span>
+                        <span class="cascade-heading-gradient">Projects</span>
+                    </h2>
+                    <p class="cascade-description">
+                        Machine learning pipelines, NLP &amp; AI assistants, algorithmic benchmarks, and full-stack web applications built for real-world impact.
+                    </p>
+                    <a href="https://github.com/alejoia20257bedo-byte"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="cascade-cta">
+                        <span>Explore GitHub</span>
+                        <span class="cascade-cta-arrow" aria-hidden="true">&#8599;</span>
+                    </a>
+                </div>
+
+                <!-- Center Column: 3D Perspective Card Deck -->
+                <div class="cascade-deck">
+                    <div class="cascade-deck-inner">
+                        <!-- Card 01 -->
+                        <a href="https://github.com/alejoia20257bedo-byte?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--01"
+                           data-index="0"
+                           data-short-label="RFM ANALYSIS">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.34)" stroke-width="1">
+                                        <path d="M-40 110 C 80 40, 210 190, 480 85" />
+                                        <path d="M-40 138 C 95 68, 220 215, 480 112" stroke="rgba(43, 200, 232, 0.28)" />
+                                        <path d="M-40 166 C 110 96, 230 240, 480 140" stroke="rgba(43, 123, 232, 0.32)" />
+                                        <path d="M-40 194 C 125 124, 245 265, 480 168" stroke="rgba(127, 232, 160, 0.24)" />
+                                        <path d="M-40 222 C 140 152, 260 290, 480 196" stroke="rgba(79, 224, 216, 0.18)" />
+                                    </g>
+                                    <g stroke="rgba(127, 232, 160, 0.22)" stroke-width="0.85">
+                                        <ellipse cx="325" cy="128" rx="118" ry="64" transform="rotate(-18 325 128)" />
+                                        <ellipse cx="325" cy="128" rx="82" ry="44" transform="rotate(-18 325 128)" />
+                                        <ellipse cx="325" cy="128" rx="46" ry="24" transform="rotate(-18 325 128)" />
+                                    </g>
+                                    <g fill="#7fe8a0" fill-opacity="0.75">
+                                        <circle cx="325" cy="128" r="3.5" />
+                                        <circle cx="268" cy="148" r="2.5" fill="#4fe0d8" />
+                                        <circle cx="372" cy="108" r="2.5" fill="#2bc8e8" />
+                                        <circle cx="148" cy="116" r="2.2" fill="#4fe0d8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">01 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">RFM ANALYSIS</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 01</span>
+                                    <h3 class="cascade-card-title">E-Commerce Customer Segmentation</h3>
+                                    <p class="cascade-card-summary">
+                                        Engineered Recency, Frequency, and Monetary metrics from online retail transaction logs to identify ~800 high-value Champions ($9M+ revenue) and 1,526 Hibernating customers.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Python</li>
+                                            <li>pandas</li>
+                                            <li>Seaborn</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 02 -->
+                        <a href="https://github.com/alejoia20257bedo-byte?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--02"
+                           data-index="1"
+                           data-short-label="NLP CLASSIFICATION">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(127, 232, 160, 0.3)" stroke-width="0.9">
+                                        <polygon points="220,34 388,136 332,272 108,272 52,136" />
+                                        <polygon points="220,66 352,146 306,252 134,252 88,146" stroke="rgba(79, 224, 216, 0.28)" />
+                                        <polygon points="220,98 314,156 280,232 160,232 126,156" stroke="rgba(43, 200, 232, 0.26)" />
+                                    </g>
+                                    <g stroke="rgba(79, 224, 216, 0.2)" stroke-width="0.8" stroke-dasharray="3 4">
+                                        <line x1="220" y1="34" x2="220" y2="272" />
+                                        <line x1="52" y1="136" x2="332" y2="272" />
+                                        <line x1="388" y1="136" x2="108" y2="272" />
+                                        <line x1="88" y1="146" x2="352" y2="146" />
+                                    </g>
+                                    <g fill="#4fe0d8" fill-opacity="0.8">
+                                        <circle cx="220" cy="34" r="3" fill="#7fe8a0" />
+                                        <circle cx="388" cy="136" r="2.8" />
+                                        <circle cx="52" cy="136" r="2.8" />
+                                        <circle cx="332" cy="272" r="2.5" />
+                                        <circle cx="108" cy="272" r="2.5" />
+                                        <circle cx="220" cy="162" r="4" fill="#7fe8a0" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">02 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">NLP CLASSIFICATION</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 02</span>
+                                    <h3 class="cascade-card-title">Personal Finance Smart Categorizer</h3>
+                                    <p class="cascade-card-summary">
+                                        Automated text classification pipeline parsing raw bank and credit card transaction descriptions into 9 budget categories.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Python</li>
+                                            <li>Scikit-Learn</li>
+                                            <li>NLP</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 03 -->
+                        <a href="https://github.com/alejoia20257bedo-byte?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--03"
+                           data-index="2"
+                           data-short-label="ML PIPELINE">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(139, 122, 255, 0.3)" stroke-width="0.95">
+                                        <circle cx="290" cy="142" r="136" />
+                                        <circle cx="290" cy="142" r="98" stroke="rgba(43, 123, 232, 0.34)" />
+                                        <circle cx="290" cy="142" r="62" stroke="rgba(43, 200, 232, 0.36)" />
+                                        <circle cx="290" cy="142" r="28" stroke="rgba(79, 224, 216, 0.44)" />
+                                    </g>
+                                    <path d="M-20 245 Q 165 65, 460 155" stroke="rgba(127, 232, 160, 0.42)" stroke-width="1.4" />
+                                    <path d="M-20 278 Q 175 95, 460 188" stroke="rgba(79, 224, 216, 0.24)" stroke-width="1" stroke-dasharray="4 4" />
+                                    <g stroke="rgba(255, 255, 255, 0.14)" stroke-width="0.75">
+                                        <line x1="92" y1="96" x2="290" y2="142" />
+                                        <line x1="138" y1="212" x2="290" y2="142" />
+                                        <line x1="364" y1="68" x2="290" y2="142" />
+                                    </g>
+                                    <g fill="#4fe0d8">
+                                        <circle cx="290" cy="142" r="4" fill="#7fe8a0" />
+                                        <circle cx="92" cy="96" r="2.8" fill="#a594ff" />
+                                        <circle cx="138" cy="212" r="2.8" />
+                                        <circle cx="364" cy="68" r="2.8" fill="#2bc8e8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">03 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">ML PIPELINE</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 03</span>
+                                    <h3 class="cascade-card-title">Telecom Customer Churn Predictor</h3>
+                                    <p class="cascade-card-summary">
+                                        End-to-end binary classification pipeline with feature scaling, class imbalance mitigation, and model explainability to flag high-risk subscribers.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Python</li>
+                                            <li>Scikit-Learn</li>
+                                            <li>EDA</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 04 -->
+                        <a href="https://github.com/alejoia20257bedo-byte?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--04"
+                           data-index="3"
+                           data-short-label="REGRESSION &amp; DEPLOY">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(43, 200, 232, 0.26)" stroke-width="0.9">
+                                        <path d="M-20 230 Q 140 165, 250 132 T 460 58" stroke="rgba(127, 232, 160, 0.5)" stroke-width="1.5" />
+                                        <path d="M-20 202 Q 140 138, 250 105 T 460 34" stroke="rgba(79, 224, 216, 0.24)" stroke-dasharray="4 4" />
+                                        <path d="M-20 258 Q 140 192, 250 160 T 460 84" stroke="rgba(79, 224, 216, 0.24)" stroke-dasharray="4 4" />
+                                    </g>
+                                    <g stroke="rgba(43, 123, 232, 0.24)" stroke-width="0.8">
+                                        <line x1="40" y1="40" x2="40" y2="280" />
+                                        <line x1="115" y1="40" x2="115" y2="280" />
+                                        <line x1="190" y1="40" x2="190" y2="280" />
+                                        <line x1="265" y1="40" x2="265" y2="280" />
+                                        <line x1="340" y1="40" x2="340" y2="280" />
+                                        <line x1="415" y1="40" x2="415" y2="280" />
+                                        <line x1="0" y1="88" x2="440" y2="88" />
+                                        <line x1="0" y1="148" x2="440" y2="148" />
+                                        <line x1="0" y1="208" x2="440" y2="208" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="115" cy="182" r="3" />
+                                        <circle cx="190" cy="152" r="3" fill="#4fe0d8" />
+                                        <circle cx="265" cy="126" r="3.5" />
+                                        <circle cx="340" cy="96" r="3" fill="#2bc8e8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">04 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">REGRESSION &amp; DEPLOYMENT</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 04</span>
+                                    <h3 class="cascade-card-title">Car Price Predictor</h3>
+                                    <p class="cascade-card-summary">
+                                        Full-lifecycle regression workflow predicting used vehicle valuations from data cleaning and feature engineering to model deployment.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Python</li>
+                                            <li>Scikit-Learn</li>
+                                            <li>ML</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 05 -->
+                        <a href="https://github.com/alejoia20257bedo-byte?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--05"
+                           data-index="4"
+                           data-short-label="CONTENT FILTERING">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.28)" stroke-width="0.95">
+                                        <circle cx="178" cy="148" r="88" />
+                                        <circle cx="262" cy="148" r="88" stroke="rgba(129, 140, 248, 0.34)" />
+                                        <circle cx="220" cy="108" r="88" stroke="rgba(127, 232, 160, 0.24)" />
+                                    </g>
+                                    <g stroke="rgba(255, 255, 255, 0.18)" stroke-width="0.8">
+                                        <line x1="178" y1="148" x2="262" y2="148" />
+                                        <line x1="220" y1="108" x2="178" y2="148" />
+                                        <line x1="220" y1="108" x2="262" y2="148" />
+                                        <line x1="90" y1="148" x2="350" y2="148" stroke-dasharray="2 5" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="220" cy="136" r="4" />
+                                        <circle cx="178" cy="148" r="3" fill="#4fe0d8" />
+                                        <circle cx="262" cy="148" r="3" fill="#a5b4fc" />
+                                        <circle cx="220" cy="108" r="3" fill="#2bc8e8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">05 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">CONTENT FILTERING</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 05</span>
+                                    <h3 class="cascade-card-title">TMDB Movie Recommender Engine</h3>
+                                    <p class="cascade-card-summary">
+                                        Content-based recommendation system analyzing genres, keywords, cast, crew, and plot overviews to surface tailored titles.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Python</li>
+                                            <li>Scikit-Learn</li>
+                                            <li>NLP</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 06 -->
+                        <a href="https://github.com/alejoia20257bedo-byte?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--06"
+                           data-index="5"
+                           data-short-label="DATA ANALYSIS">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke-width="1.15">
+                                        <path d="M-20 218 C 85 210, 145 112, 255 128 C 340 140, 385 78, 460 72" stroke="rgba(127, 232, 160, 0.5)" />
+                                        <path d="M-20 242 C 95 224, 160 146, 265 156 C 345 164, 390 112, 460 104" stroke="rgba(79, 224, 216, 0.38)" />
+                                        <path d="M-20 266 C 105 242, 175 178, 275 184 C 355 188, 395 148, 460 138" stroke="rgba(43, 200, 232, 0.3)" />
+                                        <path d="M-20 290 C 115 262, 190 208, 285 212 C 360 215, 400 182, 460 172" stroke="rgba(43, 123, 232, 0.32)" />
+                                    </g>
+                                    <g stroke="rgba(255, 255, 255, 0.12)" stroke-width="0.8" stroke-dasharray="2 4">
+                                        <line x1="110" y1="48" x2="110" y2="280" />
+                                        <line x1="220" y1="48" x2="220" y2="280" />
+                                        <line x1="330" y1="48" x2="330" y2="280" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="110" cy="176" r="3" fill="#2bc8e8" />
+                                        <circle cx="220" cy="124" r="3.2" fill="#4fe0d8" />
+                                        <circle cx="330" cy="122" r="3.5" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">06 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">DATA ANALYSIS</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 06</span>
+                                    <h3 class="cascade-card-title">Stack Overflow Survey Trends</h3>
+                                    <p class="cascade-card-summary">
+                                        Multi-year exploratory analysis tracking shifts in developer demographics, working hours, and language adoption from 2018 to 2020.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Python</li>
+                                            <li>pandas</li>
+                                            <li>Data Viz</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 07: Personal Profile Website -->
+                        <a href="https://github.com/alejoia20257bedo-byte"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--01"
+                           data-index="6"
+                           data-short-label="WEB PORTFOLIO">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.3)" stroke-width="0.95">
+                                        <rect x="64" y="64" width="312" height="190" rx="14" />
+                                        <line x1="64" y1="96" x2="376" y2="96" stroke="rgba(43, 200, 232, 0.28)" />
+                                        <rect x="88" y="116" width="136" height="114" rx="8" stroke="rgba(127, 232, 160, 0.28)" />
+                                        <rect x="240" y="116" width="112" height="50" rx="8" stroke="rgba(43, 123, 232, 0.34)" />
+                                        <rect x="240" y="180" width="112" height="50" rx="8" stroke="rgba(79, 224, 216, 0.24)" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="84" cy="80" r="3" />
+                                        <circle cx="98" cy="80" r="3" fill="#4fe0d8" />
+                                        <circle cx="112" cy="80" r="3" fill="#2bc8e8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">07 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">WEB PORTFOLIO</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 07</span>
+                                    <h3 class="cascade-card-title">Personal Profile Website</h3>
+                                    <p class="cascade-card-summary">
+                                        My personal developer profile featuring my background, programming skills, and spoken languages with a clean responsive layout.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>HTML</li>
+                                            <li>CSS</li>
+                                            <li>Bootstrap</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 08: Proyecto Modular -->
+                        <a href="https://alejoia20257bedo-byte.github.io/projecto_modular/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--02"
+                           data-index="7"
+                           data-short-label="DATA CONSULTANCY">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.32)" stroke-width="1">
+                                        <polygon points="220,52 310,104 310,208 220,260 130,208 130,104" />
+                                        <polygon points="220,88 278,122 278,190 220,224 162,190 162,122" stroke="rgba(127, 232, 160, 0.34)" />
+                                        <line x1="220" y1="52" x2="220" y2="260" stroke="rgba(43, 200, 232, 0.22)" />
+                                        <line x1="130" y1="104" x2="310" y2="208" stroke="rgba(43, 200, 232, 0.22)" />
+                                        <line x1="310" y1="104" x2="130" y2="208" stroke="rgba(43, 200, 232, 0.22)" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="220" cy="156" r="4" />
+                                        <circle cx="220" cy="52" r="3" fill="#4fe0d8" />
+                                        <circle cx="310" cy="104" r="3" fill="#2bc8e8" />
+                                        <circle cx="130" cy="104" r="3" fill="#2bc8e8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">08 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">DATA CONSULTANCY</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 08</span>
+                                    <h3 class="cascade-card-title">Proyecto Modular</h3>
+                                    <p class="cascade-card-summary">
+                                        DataLens Studio is a boutique consultancy transforming SMB operational data into automated, cloud-ready dashboards and predictive models for faster, data-driven decisions.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>HTML</li>
+                                            <li>CSS</li>
+                                            <li>JavaScript</li>
+                                        </ul>
+                                        <span class="cascade-view-code">Live Site <span aria-hidden="true">&#8599;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 09: Rueda Libre -->
+                        <a href="https://alejoia20257bedo-byte.github.io/rueda-libre/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--04"
+                           data-index="8"
+                           data-short-label="MOBILITY PLATFORM">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(127, 232, 160, 0.34)" stroke-width="1.05">
+                                        <circle cx="146" cy="156" r="62" />
+                                        <circle cx="146" cy="156" r="26" stroke="rgba(79, 224, 216, 0.32)" />
+                                        <circle cx="304" cy="156" r="62" stroke="rgba(43, 200, 232, 0.36)" />
+                                        <circle cx="304" cy="156" r="26" stroke="rgba(79, 224, 216, 0.32)" />
+                                        <path d="M146 156 L 208 98 L 284 98 L 232 156 Z" stroke="rgba(255, 255, 255, 0.28)" />
+                                        <line x1="208" y1="98" x2="232" y2="156" stroke="rgba(127, 232, 160, 0.3)" />
+                                        <line x1="284" y1="98" x2="304" y2="156" stroke="rgba(43, 200, 232, 0.36)" />
+                                    </g>
+                                    <path d="M-20 236 C 95 212, 245 256, 460 198" stroke="rgba(79, 224, 216, 0.28)" stroke-width="1" stroke-dasharray="5 5" />
+                                    <g fill="#7fe8a0">
+                                        <circle cx="146" cy="156" r="3.5" />
+                                        <circle cx="304" cy="156" r="3.5" fill="#4fe0d8" />
+                                        <circle cx="208" cy="98" r="3" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">09 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">MOBILITY PLATFORM</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 09</span>
+                                    <h3 class="cascade-card-title">Rueda Libre</h3>
+                                    <p class="cascade-card-summary">
+                                        Rueda Libre is a sustainable mobility platform and rental service in Medell&iacute;n offering flexible bicycle rentals, guided city tours, and multi-hub drop-offs across Laureles, El Poblado, and Envigado.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>JavaScript</li>
+                                            <li>Python</li>
+                                            <li>Tailwind</li>
+                                            <li>Bootstrap</li>
+                                        </ul>
+                                        <span class="cascade-view-code">Live Site <span aria-hidden="true">&#8599;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 10: Algoritmia Exercises -->
+                        <a href="https://github.com/alejoia20257bedo-byte/algoritmia"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--03"
+                           data-index="9"
+                           data-short-label="LOGIC &amp; ALGORITHMS">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.34)" stroke-width="1.05">
+                                        <line x1="220" y1="62" x2="132" y2="128" />
+                                        <line x1="220" y1="62" x2="308" y2="128" />
+                                        <line x1="132" y1="128" x2="84" y2="202" stroke="rgba(165, 148, 255, 0.34)" />
+                                        <line x1="132" y1="128" x2="178" y2="202" stroke="rgba(165, 148, 255, 0.34)" />
+                                        <line x1="308" y1="128" x2="262" y2="202" stroke="rgba(127, 232, 160, 0.32)" />
+                                        <line x1="308" y1="128" x2="356" y2="202" stroke="rgba(127, 232, 160, 0.32)" />
+                                    </g>
+                                    <g fill="#4fe0d8">
+                                        <circle cx="220" cy="62" r="4.5" fill="#7fe8a0" />
+                                        <circle cx="132" cy="128" r="3.8" />
+                                        <circle cx="308" cy="128" r="3.8" />
+                                        <circle cx="84" cy="202" r="3.2" fill="#a594ff" />
+                                        <circle cx="178" cy="202" r="3.2" fill="#a594ff" />
+                                        <circle cx="262" cy="202" r="3.2" fill="#7fe8a0" />
+                                        <circle cx="356" cy="202" r="3.2" fill="#7fe8a0" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">10 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">LOGIC &amp; ALGORITHMS</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 10</span>
+                                    <h3 class="cascade-card-title">Algoritmia Exercises</h3>
+                                    <p class="cascade-card-summary">
+                                        A collection of JavaScript exercises focused on logic and problem-solving.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>JavaScript</li>
+                                            <li>Logic</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 11: Generative IA -->
+                        <a href="https://github.com/alejoia20257bedo-byte/Generative-IA"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--05"
+                           data-index="10"
+                           data-short-label="GENERATIVE IA">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(165, 180, 252, 0.32)" stroke-width="0.95">
+                                        <circle cx="220" cy="144" r="108" stroke-dasharray="3 5" />
+                                        <circle cx="220" cy="144" r="74" stroke="rgba(79, 224, 216, 0.34)" />
+                                        <path d="M220 52 C 232 118, 258 132, 312 144 C 258 156, 232 170, 220 236 C 208 170, 182 156, 128 144 C 182 132, 208 118, 220 52 Z" stroke="rgba(127, 232, 160, 0.5)" stroke-width="1.2" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="220" cy="144" r="4" />
+                                        <circle cx="220" cy="52" r="2.8" fill="#4fe0d8" />
+                                        <circle cx="312" cy="144" r="2.8" fill="#a5b4fc" />
+                                        <circle cx="128" cy="144" r="2.8" fill="#a5b4fc" />
+                                        <circle cx="220" cy="236" r="2.8" fill="#4fe0d8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">11 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">AI &amp; PROMPT ENG</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 11</span>
+                                    <h3 class="cascade-card-title">Generative IA</h3>
+                                    <p class="cascade-card-summary">
+                                        A study tracker application that helps users track their study progress and goals.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Artificial Intelligence</li>
+                                            <li>Prompt Engineering</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 12: Libro Abierto -->
+                        <a href="https://github.com/alejoia20257bedo-byte/libro-abierto-catalogo.git"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--06"
+                           data-index="11"
+                           data-short-label="ALGORITHMS &amp; BIG-O">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.34)" stroke-width="1.2">
+                                        <rect x="86" y="188" width="22" height="52" rx="4" />
+                                        <rect x="126" y="162" width="22" height="78" rx="4" />
+                                        <rect x="166" y="136" width="22" height="104" rx="4" stroke="rgba(43, 200, 232, 0.42)" />
+                                        <rect x="206" y="112" width="22" height="128" rx="4" stroke="rgba(43, 200, 232, 0.48)" />
+                                        <rect x="246" y="90" width="22" height="150" rx="4" stroke="rgba(127, 232, 160, 0.45)" />
+                                        <rect x="286" y="68" width="22" height="172" rx="4" stroke="rgba(127, 232, 160, 0.55)" />
+                                        <rect x="326" y="48" width="22" height="192" rx="4" stroke="rgba(127, 232, 160, 0.65)" />
+                                    </g>
+                                    <path d="M72 212 Q 200 160, 366 52" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.1" stroke-dasharray="4 4" />
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">12 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">ALGORITHMS &amp; BIG-O</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 12</span>
+                                    <h3 class="cascade-card-title">Libro Abierto</h3>
+                                    <p class="cascade-card-summary">
+                                        Implementations and comparative benchmarks of classic sorting and searching algorithms, including QuickSort, MergeSort, and Binary Search, with Big-O complexity analysis.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Algorithms</li>
+                                            <li>JavaScript</li>
+                                            <li>Complexity</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 13: Cafe Origen Analitica -->
+                        <a href="https://github.com/alejoia20257bedo-byte/cafe-origen-analitica.git"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--02"
+                           data-index="12"
+                           data-short-label="CAFE ORIGEN">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(127, 232, 160, 0.32)" stroke-width="1">
+                                        <path d="M40 220 C 110 110, 190 95, 245 168 C 295 232, 350 118, 412 86" />
+                                        <path d="M24 244 C 102 134, 194 118, 250 188 C 302 252, 358 142, 424 108" stroke="rgba(79, 224, 216, 0.3)" />
+                                        <path d="M12 268 C 96 158, 198 142, 256 208 C 308 272, 366 166, 434 132" stroke="rgba(43, 200, 232, 0.24)" />
+                                        <ellipse cx="220" cy="142" rx="68" ry="38" transform="rotate(-24 220 142)" stroke="rgba(255, 255, 255, 0.18)" />
+                                    </g>
+                                    <circle cx="220" cy="142" r="3.5" fill="#7fe8a0" />
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">13 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">PYTHON &amp; ANALYTICS</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 13</span>
+                                    <h3 class="cascade-card-title">Cafe Origen Analitica</h3>
+                                    <p class="cascade-card-summary">
+                                        It is an application that allows you to know the origin and characteristics of a coffee, as well as the possibility of buying it. It also has a section for blog posts.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Algorithms</li>
+                                            <li>Python</li>
+                                            <li>Data Structures</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 14: Patitas Motor -->
+                        <a href="https://github.com/alejoia20257bedo-byte/patitas-motor.git"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--01"
+                           data-index="13"
+                           data-short-label="PATITAS MOTOR">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <path d="M24 156 L 136 156 L 164 98 L 198 214 L 232 124 L 256 176 L 280 156 L 416 156" stroke="rgba(127, 232, 160, 0.48)" stroke-width="1.4" stroke-linejoin="round" />
+                                    <g stroke="rgba(79, 224, 216, 0.24)" stroke-width="0.9">
+                                        <circle cx="220" cy="156" r="96" />
+                                        <circle cx="220" cy="156" r="132" stroke-dasharray="4 6" />
+                                    </g>
+                                    <g fill="#4fe0d8">
+                                        <circle cx="164" cy="98" r="3.2" fill="#7fe8a0" />
+                                        <circle cx="232" cy="124" r="3.2" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">14 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">CLINIC PLATFORM</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 14</span>
+                                    <h3 class="cascade-card-title">Patitas Motor</h3>
+                                    <p class="cascade-card-summary">
+                                        It is a veterinary clinic management system that allows you to manage pets, clients, appointments, and medical records. It also has a payment integration with PayPal.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Algorithms</li>
+                                            <li>Python</li>
+                                            <li>PayPal</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 15: Training Athletic Club ChatBot -->
+                        <a href="https://github.com/alejoia20257bedo-byte/training-atletic-club-chatBot.git"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--03"
+                           data-index="14"
+                           data-short-label="ATHLETIC CHATBOT">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(79, 224, 216, 0.34)" stroke-width="1">
+                                        <rect x="74" y="76" width="210" height="62" rx="18" />
+                                        <rect x="156" y="156" width="210" height="62" rx="18" stroke="rgba(165, 148, 255, 0.4)" />
+                                        <path d="M104 107 Q 142 86, 180 107 T 254 107" stroke="rgba(127, 232, 160, 0.45)" stroke-width="1.2" />
+                                        <path d="M186 187 Q 224 166, 262 187 T 336 187" stroke="rgba(43, 200, 232, 0.45)" stroke-width="1.2" />
+                                    </g>
+                                    <g fill="#7fe8a0">
+                                        <circle cx="104" cy="107" r="3" />
+                                        <circle cx="336" cy="187" r="3" fill="#4fe0d8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">15 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">CONVERSATIONAL AI</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 15</span>
+                                    <h3 class="cascade-card-title">Training Athletic Club ChatBot</h3>
+                                    <p class="cascade-card-summary">
+                                        It is a chatbot that allows you to manage training plans, appointments, and user information.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>AI</li>
+                                            <li>Python</li>
+                                            <li>NLP</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Card 16: Exploratory Data Analysis Dashboard -->
+                        <a href="https://github.com/alejoia20257bedo-byte/data-analysis-dashboard.git"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cascade-card cascade-card--04"
+                           data-index="15"
+                           data-short-label="EDA DASHBOARD">
+                            <div class="cascade-card-art" aria-hidden="true">
+                                <svg class="cascade-art-svg" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                                    <g stroke="rgba(43, 200, 232, 0.22)" stroke-width="0.8">
+                                        <line x1="56" y1="232" x2="384" y2="232" />
+                                        <line x1="56" y1="68" x2="56" y2="232" />
+                                    </g>
+                                    <path d="M56 230 C 118 228, 152 82, 212 82 C 272 82, 306 228, 384 230" stroke="rgba(127, 232, 160, 0.52)" stroke-width="1.5" />
+                                    <path d="M56 230 C 136 228, 186 126, 252 126 C 318 126, 344 228, 384 230" stroke="rgba(79, 224, 216, 0.4)" stroke-width="1.15" />
+                                    <g fill="#7fe8a0">
+                                        <circle cx="212" cy="82" r="3.8" />
+                                        <circle cx="252" cy="126" r="3.2" fill="#4fe0d8" />
+                                        <circle cx="164" cy="144" r="2.6" fill="#2bc8e8" />
+                                        <circle cx="294" cy="168" r="2.6" fill="#2bc8e8" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="cascade-card-vignette" aria-hidden="true"></div>
+                            <div class="cascade-card-content">
+                                <div class="cascade-card-top">
+                                    <span class="cascade-pill cascade-pill--index">16 / 16</span>
+                                    <span class="cascade-pill cascade-pill--category">EDA DASHBOARD</span>
+                                </div>
+                                <div class="cascade-card-bottom">
+                                    <span class="cascade-micro-label">PROJECT 16</span>
+                                    <h3 class="cascade-card-title">Exploratory Data Analysis Dashboard</h3>
+                                    <p class="cascade-card-summary">
+                                        End-to-end data cleaning, statistical exploration, and visual reporting using Python and Pandas to uncover trends and actionable insights from real-world datasets.
+                                    </p>
+                                    <div class="cascade-card-footer">
+                                        <ul class="cascade-tags" aria-label="Technologies">
+                                            <li>Data Analysis</li>
+                                            <li>Python</li>
+                                            <li>Pandas</li>
+                                            <li>Visualization</li>
+                                        </ul>
+                                        <span class="cascade-view-code">View Code <span aria-hidden="true">&rarr;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Counter & Vertical Scrubber -->
+                <div class="cascade-rail" aria-label="Project deck progress">
+                    <div class="cascade-counter" aria-live="polite" aria-atomic="true">
+                        <span class="cascade-counter-active" id="cascadeActiveNum">01</span>
+                        <span class="cascade-counter-total" id="cascadeTotalNum">/ 16</span>
+                    </div>
+                    <div class="cascade-scrubber-wrap">
+                        <div class="cascade-track-hit"
+                             id="cascadeTrackHit"
+                             role="slider"
+                             tabindex="0"
+                             aria-label="Select active project card"
+                             aria-valuemin="1"
+                             aria-valuemax="16"
+                             aria-valuenow="1"
+                             aria-valuetext="01 of 16: E-Commerce Customer Segmentation">
+                            <div class="cascade-track" id="cascadeTrack">
+                                <span class="cascade-track-fill" id="cascadeTrackFill"></span>
+                                <span class="cascade-track-dot" id="cascadeTrackDot"></span>
+                            </div>
+                        </div>
+                        <span class="cascade-rail-label" id="cascadeRailLabel">RFM ANALYSIS</span>
                     </div>
                 </div>
             </div>
