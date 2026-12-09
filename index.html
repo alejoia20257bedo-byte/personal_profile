@@ -10,54 +10,75 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./resources/css/styles.css">
 </head>
-<body class="d-flex flex-column min-vh-100">
-    <a href="#content" class="visually-hidden-focusable btn btn-primary position-fixed top-0 start-0 m-2 z-3">Skip to main content</a>
+<body id="top" class="d-flex flex-column min-vh-100">
+    <a href="#content" class="visually-hidden-focusable btn btn-light position-fixed top-0 start-0 m-2 z-3">Skip to main content</a>
 
-    <!-- Top Navbar with Burger Menu -->
-    <nav class="navbar navbar-light bg-white border-bottom sticky-top shadow-sm" aria-label="Primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="#">
-                <span class="badge bg-primary rounded-2 px-2 py-1">AB</span>
+    <!-- Minimalist Sticky Top Navbar -->
+    <nav class="site-navbar" aria-label="Primary">
+        <div class="site-navbar-inner">
+            <!-- Left: Brand Signature -->
+            <a class="site-brand" href="#top" aria-label="Alejandro Bedoya — Back to top">
+                <svg class="site-brand-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="9" r="8.25" stroke="#ffffff" stroke-width="1.5"></circle>
+                    <circle cx="9" cy="9" r="2.25" fill="#ffffff"></circle>
+                </svg>
+                <span class="site-brand-text">
+                    <span class="site-brand-name">Alejandro</span>
+                    <span class="site-brand-dot" aria-hidden="true"></span>
+                </span>
             </a>
 
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav"
-                    aria-controls="navbarNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <!-- Center: Navigation Links -->
+            <ul class="site-nav-links" id="siteNavLinks" role="list">
+                <li><a class="site-nav-link" href="#projects">Projects</a></li>
+                <li><a class="site-nav-link" href="#skills">Skills</a></li>
+                <li><a class="site-nav-link" href="#about">About</a></li>
+                <li><a class="site-nav-link" href="#contact">Contact</a></li>
+            </ul>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto pt-3 pt-lg-2 gap-1">
-                    <li class="nav-item">
-                        <a class="nav-link fw-medium" href="#about">About me</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-medium" href="#projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-medium" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fw-medium" href="#contact">Contact</a>
-                    </li>
-                </ul>
+            <!-- Right: High-Contrast Pill CTA + Mobile Menu Toggle -->
+            <div class="site-nav-actions">
+                <a href="#contact" class="site-nav-cta">
+                    <span>Get in touch</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <button
+                    class="site-nav-toggle"
+                    id="siteNavToggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="siteNavLinks"
+                    aria-label="Toggle navigation menu"
+                >
+                    <svg class="site-nav-toggle-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <line class="toggle-line toggle-line--top" x1="2.5" y1="5.25" x2="15.5" y2="5.25"></line>
+                        <line class="toggle-line toggle-line--mid" x1="2.5" y1="9" x2="15.5" y2="9"></line>
+                        <line class="toggle-line toggle-line--bot" x1="2.5" y1="12.75" x2="15.5" y2="12.75"></line>
+                    </svg>
+                </button>
             </div>
         </div>
     </nav>
 
     <!-- Header / Hero Section -->
-    <header class="hero-section soffit-header">
-        <canvas id="gl" aria-hidden="true"></canvas>
+    <header class="hero-section hero-header">
+        <div class="hero-media" aria-hidden="true">
+            <img
+                src="./resources/images/IMG_3726.JPG"
+                alt=""
+                class="hero-bg-img"
+                width="3744"
+                height="5616"
+                fetchpriority="high"
+                decoding="async"
+            >
+            <div class="hero-bg-overlay"></div>
+        </div>
         <div class="container hero-content text-center">
             <span class="badge rounded-pill hero-badge fw-semibold px-3 py-2 mb-3">
                 Software Developer
             </span>
-            <h1 class="display-4 fw-bold text-white mb-2">Alejandro Bedoya</h1>
-            <br>
+            <h1 class="display-4 fw-bold text-white mb-4">Alejandro Bedoya</h1>
             <div class="d-flex flex-wrap gap-2 justify-content-center">
                 <a href="#projects" class="btn btn-primary hero-btn-primary px-4">My Projects</a>
                 <a href="https://github.com/alejoia20257bedo-byte" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light hero-btn-outline px-4">My GitHub</a>
@@ -67,41 +88,6 @@
 
     <!-- Main Content -->
     <main id="content" class="flex-grow-1" tabindex="-1">
-        <!-- About Me Section -->
-        <section id="about" class="container my-5">
-            <h2 class="h3 fw-bold mb-4 pb-2 border-bottom">About me</h2>
-
-            <div class="row g-4">
-                <div class="col-12">
-                    <div class="card profile-card bg-white shadow-sm">
-                        <div class="card-body p-4">
-                            <p class="card-text fs-5 text-secondary mb-0">
-                                I am a software developer with experience in web development. 
-                                I have worked on various projects, including e-commerce platforms, educational tools, and social networks. 
-                                I am passionate about creating innovative and user-friendly applications with AI
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Spoken Languages -->
-                <div id="languages" class="col-12">
-                    <div class="card profile-card bg-white shadow-sm h-100">
-                        <div class="card-body p-4">
-                            <h3 class="h5 fw-bold mb-3">Languages</h3>
-                            <ul class="list-group list-group-flush" role="list">
-                                <li class="list-group-item px-0">Spanish (native)</li>
-                                <li class="list-group-item px-0">English (advanced)</li>
-                                <li class="list-group-item px-0">French (intermediate)</li>
-                                <li class="list-group-item px-0">Portuguese (intermediate)</li>
-                                <li class="list-group-item px-0 border-bottom-0 pb-0">Italian (beginner)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Selected Projects: 3D Cards Cascade -->
         <section id="projects" class="projects-cascade" aria-labelledby="projects-heading">
             <div class="cascade-stage">
@@ -947,531 +933,391 @@
             </div>
         </section>
 
-        <!-- Skills & Competencies: Perspective Icon Tide + Filterable Catalog -->
-        <section id="skills" class="skills-section" aria-labelledby="skills-heading">
-            <!-- Inline Duotone SVG Icon Sprite -->
-            <svg class="skills-svg-sprite" aria-hidden="true" focusable="false">
+        <!-- Tools & Competence: Interactive Panoramic 3D Curve Reel -->
+        <section id="skills" class="skills-reel-section" aria-labelledby="skills-heading">
+            <!-- Custom Luminous Studio Emblem Sprite (76x76 viewBox) -->
+            <svg class="reel-svg-sprite" aria-hidden="true" focusable="false">
                 <defs>
-                    <!-- Python -->
-                    <symbol id="icon-python" viewBox="0 0 24 24">
-                        <path d="M11.8 3C8.7 3 8.2 4.3 8.2 5.9V8h3.8v.9H6.5C4.6 8.9 3 10.2 3 12.8c0 2.5 1.4 3.8 3.2 3.8h1.9v-2.4c0-1.7 1.4-3.1 3.1-3.1h4.4c1.3 0 2.2-.9 2.2-2.2V5.9C17.8 4.2 15.2 3 11.8 3Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" />
-                        <path d="M12.2 21c3.1 0 3.6-1.3 3.6-2.9V16H12v-.9h5.5c1.9 0 3.5-1.3 3.5-3.9 0-2.5-1.4-3.8-3.2-3.8h-1.9v2.4c0 1.7-1.4 3.1-3.1 3.1H8.4c-1.3 0-2.2.9-2.2 2.2v3c0 1.7 2.6 2.9 6 2.9Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" />
-                        <circle cx="10.2" cy="5.6" r="0.95" fill="currentColor" />
-                        <circle cx="13.8" cy="18.4" r="0.95" fill="currentColor" />
+                    <!-- 1. Python -->
+                    <symbol id="emblem-python" viewBox="0 0 76 76">
+                        <circle cx="38" cy="38" r="32" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="3 4" />
+                        <path d="M37.4 15c-9.8 0-11.4 4.1-11.4 9.2v6.6h12v2.8H20.6c-6 0-11.1 4.1-11.1 12.3 0 7.9 4.4 12 10.1 12h6v-7.6c0-5.4 4.4-9.8 9.8-9.8h13.9c4.1 0 7-2.8 7-7v-9.5c0-5.4-8.2-9-18.9-9Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                        <path d="M38.6 61c9.8 0 11.4-4.1 11.4-9.2v-6.6H38v-2.8h17.4c6 0 11.1-4.1 11.1-12.3 0-7.9-4.4-12-10.1-12h-6v7.6c0 5.4-4.4 9.8-9.8 9.8H26.7c-4.1 0-7 2.8-7 7v9.5c0 5.4 8.2 9 18.9 9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                        <circle cx="32.2" cy="22.8" r="2.5" fill="currentColor" />
+                        <circle cx="43.8" cy="53.2" r="2.5" fill="currentColor" />
                     </symbol>
 
-                    <!-- pandas & NumPy -->
-                    <symbol id="icon-pandas" viewBox="0 0 24 24">
-                        <rect x="4.5" y="6" width="3.2" height="13" rx="1.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6" />
-                        <rect x="10.4" y="3.5" width="3.2" height="4.8" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <rect x="10.4" y="10.3" width="3.2" height="3.4" rx="1" fill="currentColor" />
-                        <rect x="10.4" y="15.7" width="3.2" height="4.8" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <rect x="16.3" y="5" width="3.2" height="13" rx="1.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6" />
+                    <!-- 2. pandas & NumPy -->
+                    <symbol id="emblem-pandas" viewBox="0 0 76 76">
+                        <rect x="13" y="13" width="50" height="50" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" />
+                        <rect x="20" y="21" width="8.5" height="36" rx="3.2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2.2" />
+                        <rect x="33.8" y="15" width="8.5" height="13.5" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <rect x="33.8" y="33.2" width="8.5" height="9.6" rx="2.6" fill="currentColor" />
+                        <rect x="33.8" y="47.5" width="8.5" height="13.5" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <rect x="47.5" y="19" width="8.5" height="36" rx="3.2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2.2" />
                     </symbol>
 
-                    <!-- SQL & SQLite -->
-                    <symbol id="icon-sql" viewBox="0 0 24 24">
-                        <ellipse cx="12" cy="6.2" rx="7" ry="2.9" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.6" />
-                        <path d="M5 6.2v5.6c0 1.6 3.13 2.9 7 2.9s7-1.3 7-2.9V6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                        <path d="M5 11.8v5.8c0 1.6 3.13 2.9 7 2.9s7-1.3 7-2.9v-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                        <circle cx="16.2" cy="11.4" r="0.9" fill="currentColor" />
-                        <circle cx="16.2" cy="17" r="0.9" fill="currentColor" />
+                    <!-- 3. SQL & SQLite -->
+                    <symbol id="emblem-sql" viewBox="0 0 76 76">
+                        <ellipse cx="38" cy="21" rx="21" ry="8.5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2.2" />
+                        <path d="M17 21v16.5c0 4.7 9.4 8.5 21 8.5s21-3.8 21-8.5V21" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <path d="M17 37.5V55c0 4.7 9.4 8.5 21 8.5s21-3.8 21-8.5V37.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="50.5" cy="36.2" r="2.2" fill="currentColor" />
+                        <circle cx="50.5" cy="53.5" r="2.2" fill="currentColor" />
                     </symbol>
 
-                    <!-- Scikit-Learn -->
-                    <symbol id="icon-sklearn" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="5.6" cy="6.6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="18.4" cy="6.6" r="2.1" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="5.6" cy="17.4" r="2.1" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="18.4" cy="17.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <path d="M7.3 7.9 9.5 9.8M16.7 7.9l-2.2 1.9M7.3 16.1l2.2-1.9M16.7 16.1l-2.2-1.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <!-- 4. Scikit-Learn -->
+                    <symbol id="emblem-sklearn" viewBox="0 0 76 76">
+                        <circle cx="38" cy="38" r="29" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.2" />
+                        <circle cx="38" cy="38" r="9.5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="19" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="57" cy="21" r="6" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="19" cy="55" r="6" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="57" cy="55" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <path d="M23.8 25.2 30.8 31.5M52.2 25.2l-7 6.3M23.8 50.8l7-6.3M52.2 50.8l-7-6.3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
                     </symbol>
 
-                    <!-- Seaborn / EDA -->
-                    <symbol id="icon-seaborn" viewBox="0 0 24 24">
-                        <path d="M3.5 18.5C6.5 18.5 7.4 7.2 10.4 7.2c2.6 0 3.4 6.1 5.8 3.8 1.9-1.8 2.6 7.5 4.3 7.5Z" fill="currentColor" fill-opacity="0.24" />
-                        <path d="M3.5 18.5C6.5 18.5 7.4 7.2 10.4 7.2c2.6 0 3.4 6.1 5.8 3.8 1.9-1.8 2.6 7.5 4.3 7.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M3.5 18.5h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                        <circle cx="10.4" cy="7.2" r="1.35" fill="currentColor" />
-                        <circle cx="16.2" cy="11" r="1.2" fill="currentColor" />
+                    <!-- 5. EDA & Seaborn -->
+                    <symbol id="emblem-seaborn" viewBox="0 0 76 76">
+                        <path d="M13 56c8.8 0 11.6-32 20.5-32 7.6 0 10.2 18 17.2 11.2 5.6-5.4 7.8 20.8 12.3 20.8Z" fill="currentColor" fill-opacity="0.24" />
+                        <path d="M13 56c8.8 0 11.6-32 20.5-32 7.6 0 10.2 18 17.2 11.2 5.6-5.4 7.8 20.8 12.3 20.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M13 56h50" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        <circle cx="33.5" cy="24" r="3.4" fill="currentColor" />
+                        <circle cx="50.7" cy="35.2" r="3" fill="currentColor" />
                     </symbol>
 
-                    <!-- JavaScript (ES6+) -->
-                    <symbol id="icon-js" viewBox="0 0 24 24">
-                        <rect x="3.5" y="3.5" width="17" height="17" rx="4.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" />
-                        <path d="M11.3 11.2v4.3a1.85 1.85 0 0 1-3.45.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M17.5 12.1c-.4-.6-1.05-.95-1.85-.95-1.05 0-1.75.52-1.75 1.32 0 1.75 3.75 1.05 3.75 3.05 0 1-.82 1.65-2.05 1.65-.92 0-1.68-.4-2.1-1.08" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- 6. RFM & NLP -->
+                    <symbol id="emblem-rfm-nlp" viewBox="0 0 76 76">
+                        <circle cx="38" cy="27" r="13.5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2.1" />
+                        <circle cx="28" cy="45" r="13.5" fill="none" stroke="currentColor" stroke-width="2.1" />
+                        <circle cx="48" cy="45" r="13.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" />
+                        <circle cx="38" cy="39" r="3.4" fill="currentColor" />
                     </symbol>
 
-                    <!-- HTML5 & Modern CSS -->
-                    <symbol id="icon-html-css" viewBox="0 0 24 24">
-                        <rect x="3" y="4.5" width="18" height="15" rx="3.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.55" />
-                        <path d="M8.4 9.5 5.6 12l2.8 2.5M15.6 9.5l2.8 2.5-2.8 2.5M13.1 8.6l-2.2 6.8" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- 7. JavaScript ES6+ -->
+                    <symbol id="emblem-js" viewBox="0 0 76 76">
+                        <rect x="14" y="14" width="48" height="48" rx="12" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2" />
+                        <path d="M35.5 34.5v13a5.4 5.4 0 0 1-10.1 2.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M53.5 37.2c-1.1-1.7-3-2.7-5.3-2.7-3 0-5 1.5-5 3.8 0 5 10.8 3 10.8 8.8 0 2.9-2.4 4.8-5.9 4.8-2.7 0-4.8-1.1-6.1-3.1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                     </symbol>
 
-                    <!-- WebGL2 & GLSL Shaders -->
-                    <symbol id="icon-webgl" viewBox="0 0 24 24">
-                        <path d="M12 3.2 19.8 7.7 12 12.2 4.2 7.7Z" fill="currentColor" fill-opacity="0.28" />
-                        <path d="M12 3.2 19.8 7.7v8.6L12 20.8 4.2 16.3V7.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                        <path d="M4.2 7.7 12 12.2l7.8-4.5M12 12.2v8.6" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="12" cy="12.2" r="1.4" fill="currentColor" />
+                    <!-- 8. HTML5 & CSS3 -->
+                    <symbol id="emblem-html-css" viewBox="0 0 76 76">
+                        <rect x="12" y="17" width="52" height="42" rx="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2" />
+                        <path d="M27.5 31 19.5 38l8 7M48.5 31l8 7-8 7M41.5 28.2l-7 19.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                     </symbol>
 
-                    <!-- Git & Worktrees -->
-                    <symbol id="icon-git" viewBox="0 0 24 24">
-                        <circle cx="7" cy="6" r="2.1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="7" cy="18" r="2.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="17" cy="9" r="2.1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" />
-                        <circle cx="17" cy="17.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <path d="M7 8.1v7.8M9.1 6h4.2a3.7 3.7 0 0 1 3.7 3.7v5.7M7 11.2c3.8 0 6.2-2.2 7.9-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <!-- 9. WebGL2 & GLSL -->
+                    <symbol id="emblem-webgl" viewBox="0 0 76 76">
+                        <path d="M38 13 60.5 26 38 39 15.5 26Z" fill="currentColor" fill-opacity="0.28" />
+                        <path d="M38 13 60.5 26v24L38 63 15.5 50V26Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                        <path d="M15.5 26 38 39l22.5-13M38 39v24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="38" cy="39" r="3.5" fill="currentColor" />
                     </symbol>
 
-                    <!-- Conda Environments -->
-                    <symbol id="icon-conda" viewBox="0 0 24 24">
-                        <path d="M12 3 19.8 7.5v9L12 21 4.2 16.5v-9Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                        <path d="M14.9 9.3a4.1 4.1 0 1 0 0 5.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-                        <circle cx="12" cy="12" r="1.35" fill="currentColor" />
-                    </symbol>
-
-                    <!-- NLP & Text Classification -->
-                    <symbol id="icon-nlp" viewBox="0 0 24 24">
-                        <path d="M4 6.2A2.7 2.7 0 0 1 6.7 3.5h10.6A2.7 2.7 0 0 1 20 6.2v8.1a2.7 2.7 0 0 1-2.7 2.7h-5.8l-3.9 3.3V17H6.7A2.7 2.7 0 0 1 4 14.3Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                        <path d="M8 8.4h8M8 12h4.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-                        <circle cx="15.7" cy="12" r="1.2" fill="currentColor" />
-                    </symbol>
-
-                    <!-- Prompt Engineering -->
-                    <symbol id="icon-prompt" viewBox="0 0 24 24">
-                        <rect x="3.2" y="5" width="14.5" height="14" rx="3.2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.55" />
-                        <path d="M6.8 9.6 9.8 12l-3 2.4M11.2 14.6h3.3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M18.6 2.8l.75 2.15 2.15.75-2.15.75-.75 2.15-.75-2.15-2.15-.75 2.15-.75Z" fill="currentColor" />
-                    </symbol>
-
-                    <!-- Customer Segmentation (RFM) -->
-                    <symbol id="icon-rfm" viewBox="0 0 24 24">
-                        <circle cx="12" cy="8.6" r="4.6" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.55" />
-                        <circle cx="8.6" cy="14.6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.55" />
-                        <circle cx="15.4" cy="14.6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.55" />
-                        <circle cx="12" cy="12.6" r="1.35" fill="currentColor" />
-                    </symbol>
-
-                    <!-- Model Explainability -->
-                    <symbol id="icon-explainability" viewBox="0 0 24 24">
-                        <path d="M11 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                        <rect x="11" y="6" width="8.5" height="3.2" rx="1.2" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.45" />
-                        <rect x="5.2" y="10.6" width="5.8" height="3.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.45" />
-                        <rect x="11" y="15.2" width="6" height="3.2" rx="1.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.45" />
+                    <!-- 10. Git & AI Workflows -->
+                    <symbol id="emblem-git-ai" viewBox="0 0 76 76">
+                        <circle cx="24" cy="21" r="5.5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="24" cy="55" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+                        <circle cx="52" cy="30" r="5.5" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="2.2" />
+                        <path d="M24 26.5v23M29.5 21H41a11 11 0 0 1 11 11v12M24 36.5c10.5 0 17-6.5 22.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        <path d="M54.5 47l1.8 4.7 4.7 1.8-4.7 1.8-1.8 4.7-1.8-4.7-4.7-1.8 4.7-1.8Z" fill="currentColor" />
                     </symbol>
                 </defs>
             </svg>
 
-            <div class="skills-shell">
-                <!-- Section Header -->
-                <div class="skills-header">
-                    <span class="skills-eyebrow">TECHNICAL STACK &middot; CAPABILITIES</span>
-                    <h2 id="skills-heading" class="skills-heading">Tools &amp; Competencies</h2>
-                    <p class="skills-subtitle">
-                        Core languages, machine learning libraries, and full-stack workflows I use to turn raw data into deployed applications.
-                    </p>
-                </div>
+            <!-- Centered Editorial Header -->
+            <div class="reel-header">
+                <p class="reel-eyebrow">Tools &amp; Competence</p>
+                <h2 id="skills-heading" class="reel-headline">
+                    <span class="reel-headline-line">Stacks built for data</span>
+                    <span class="reel-headline-line">and intelligent products</span>
+                </h2>
+                <p class="reel-subtitle">
+                    From exploratory data pipelines and machine learning models to interactive full-stack interfaces.
+                </p>
+                <a href="#projects" class="reel-cta">
+                    <span>See all projects</span>
+                    <span class="reel-cta-badge" aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
 
-                <!-- 3D Perspective "Icon Tide" Tile Stream -->
-                <div class="icon-tide-stage" aria-hidden="true">
-                    <div class="icon-tide-glow"></div>
-                    <div class="icon-tide-plane">
-                        <!-- Row 1 (28s) -->
-                        <div class="tide-row tide-row--1">
-                            <div class="tide-track">
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--cobalt" title="Python"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan" title="pandas"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal" title="Scikit-Learn"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint" title="WebGL2"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt" title="SQL"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan" title="JavaScript"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal" title="NLP"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint" title="Seaborn"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt" title="HTML5 &amp; CSS3"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan" title="Git"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal" title="Conda"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint" title="Prompt Engineering"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                </div>
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                </div>
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Row 2 (34s) -->
-                        <div class="tide-row tide-row--2">
-                            <div class="tide-track">
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                </div>
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                </div>
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Row 3 (31s) -->
-                        <div class="tide-row tide-row--3">
-                            <div class="tide-track">
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                </div>
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                </div>
-                                <div class="tide-set">
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-webgl"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-python"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-sklearn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-pandas"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-prompt"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-sql"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-git"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-js"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cyan"><svg class="tide-icon"><use href="#icon-seaborn"></use></svg></div>
-                                    <div class="tide-tile tide-tile--cobalt"><svg class="tide-icon"><use href="#icon-nlp"></use></svg></div>
-                                    <div class="tide-tile tide-tile--mint"><svg class="tide-icon"><use href="#icon-html-css"></use></svg></div>
-                                    <div class="tide-tile tide-tile--teal"><svg class="tide-icon"><use href="#icon-conda"></use></svg></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category Filter Bar -->
-                <div class="skills-controls">
-                    <div class="skills-filter-bar" role="group" aria-label="Filter competencies by category">
-                        <button type="button" class="skills-filter-pill is-active" data-filter="all" aria-pressed="true">
-                            <span>All</span>
-                            <span class="skills-filter-count">12</span>
-                        </button>
-                        <button type="button" class="skills-filter-pill" data-filter="data-sql" aria-pressed="false">
-                            <span>Data &amp; SQL</span>
-                            <span class="skills-filter-count">4</span>
-                        </button>
-                        <button type="button" class="skills-filter-pill" data-filter="ai-ml" aria-pressed="false">
-                            <span>AI &amp; ML</span>
-                            <span class="skills-filter-count">4</span>
-                        </button>
-                        <button type="button" class="skills-filter-pill" data-filter="fullstack-web" aria-pressed="false">
-                            <span>Full-Stack Web</span>
-                            <span class="skills-filter-count">3</span>
-                        </button>
-                        <button type="button" class="skills-filter-pill" data-filter="workflows-tools" aria-pressed="false">
-                            <span>Workflows &amp; Tools</span>
-                            <span class="skills-filter-count">1</span>
-                        </button>
-                    </div>
-                    <p id="skillsFilterStatus" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
-                </div>
-
-                <!-- Competency Cards Grid -->
-                <div class="skills-grid" id="skillsGrid">
+            <!-- Panoramic 3D Concave Curve Reel Stage -->
+            <div class="curve-reel-stage" id="curveReelStage" role="region" aria-label="Interactive 3D tools and competencies reel">
+                <div class="curve-reel-track" id="curveReelTrack">
                     <!-- 1. Python -->
-                    <article class="skill-card" data-category="data-sql">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--cobalt" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-python"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">Python</h3>
-                                <span class="skill-card-category">Data &amp; SQL</span>
-                            </div>
-                            <span class="skill-card-pill">Core Stack</span>
-                        </div>
-                        <p class="skill-card-body">
-                            End-to-end data wrangling, feature engineering, scripting, and machine learning pipelines.
-                        </p>
-                    </article>
+                    <button type="button" class="reel-card reel-card--cobalt" data-tool-index="0" aria-label="Inspect Python details">
+                        <span class="reel-card-tag">DATA &amp; ML</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-python"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">Python</span>
+                            <span class="reel-card-sub">Core scripting, pipelines &amp; automation</span>
+                        </span>
+                    </button>
 
                     <!-- 2. pandas & NumPy -->
-                    <article class="skill-card" data-category="data-sql">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--cyan" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-pandas"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">pandas &amp; NumPy</h3>
-                                <span class="skill-card-category">Data &amp; SQL</span>
-                            </div>
-                            <span class="skill-card-pill">Analytics</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Cleaning, transforming, and aggregating multi-year tabular and transactional datasets.
-                        </p>
-                    </article>
+                    <button type="button" class="reel-card reel-card--cyan" data-tool-index="1" aria-label="Inspect pandas and NumPy details">
+                        <span class="reel-card-tag">DATA</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-pandas"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">pandas &amp; NumPy</span>
+                            <span class="reel-card-sub">Tabular wrangling &amp; cohort aggregation</span>
+                        </span>
+                    </button>
 
                     <!-- 3. SQL & SQLite -->
-                    <article class="skill-card" data-category="data-sql">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--cobalt" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-sql"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">SQL &amp; SQLite</h3>
-                                <span class="skill-card-category">Data &amp; SQL</span>
-                            </div>
-                            <span class="skill-card-pill">Core Stack</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Relational querying, multi-table joins, aggregations, and structured cohort extraction.
-                        </p>
-                    </article>
+                    <button type="button" class="reel-card reel-card--slate-cyan" data-tool-index="2" aria-label="Inspect SQL and SQLite details">
+                        <span class="reel-card-tag">DATA</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-sql"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">SQL &amp; SQLite</span>
+                            <span class="reel-card-sub">Relational queries, joins &amp; KPI extraction</span>
+                        </span>
+                    </button>
 
-                    <!-- 4. Exploratory Data Analysis -->
-                    <article class="skill-card" data-category="data-sql">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--teal" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-seaborn"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">Exploratory Data Analysis</h3>
-                                <span class="skill-card-category">Data &amp; SQL</span>
-                            </div>
-                            <span class="skill-card-pill">Analytics</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Statistical profiling, anomaly detection, and visual storytelling with Seaborn and Matplotlib.
-                        </p>
-                    </article>
+                    <!-- 4. Scikit-Learn -->
+                    <button type="button" class="reel-card reel-card--emerald" data-tool-index="3" aria-label="Inspect Scikit-Learn details">
+                        <span class="reel-card-tag">AI / ML</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-sklearn"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">Scikit-Learn</span>
+                            <span class="reel-card-sub">Classification, regression &amp; model tuning</span>
+                        </span>
+                    </button>
 
-                    <!-- 5. Scikit-Learn -->
-                    <article class="skill-card" data-category="ai-ml">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--mint" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-sklearn"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">Scikit-Learn</h3>
-                                <span class="skill-card-category">AI &amp; ML</span>
-                            </div>
-                            <span class="skill-card-pill">Applied ML</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Supervised classification, regression, class-imbalance handling, and cross-validated pipelines.
-                        </p>
-                    </article>
+                    <!-- 5. EDA & Seaborn -->
+                    <button type="button" class="reel-card reel-card--mint" data-tool-index="4" aria-label="Inspect EDA and Seaborn details">
+                        <span class="reel-card-tag">ANALYTICS</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-seaborn"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">EDA &amp; Seaborn</span>
+                            <span class="reel-card-sub">Statistical profiling &amp; visual storytelling</span>
+                        </span>
+                    </button>
 
-                    <!-- 6. Customer Segmentation (RFM) -->
-                    <article class="skill-card" data-category="ai-ml">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--teal" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-rfm"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">Customer Segmentation (RFM)</h3>
-                                <span class="skill-card-category">AI &amp; ML</span>
-                            </div>
-                            <span class="skill-card-pill">Applied ML</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Behavioral clustering and Recency-Frequency-Monetary modeling to identify high-value cohorts.
-                        </p>
-                    </article>
+                    <!-- 6. RFM & NLP -->
+                    <button type="button" class="reel-card reel-card--violet" data-tool-index="5" aria-label="Inspect RFM and NLP details">
+                        <span class="reel-card-tag">AI / ML</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-rfm-nlp"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">RFM &amp; NLP</span>
+                            <span class="reel-card-sub">Customer segmentation &amp; text classification</span>
+                        </span>
+                    </button>
 
-                    <!-- 7. NLP & Text Classification -->
-                    <article class="skill-card" data-category="ai-ml">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--cyan" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-nlp"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">NLP &amp; Text Classification</h3>
-                                <span class="skill-card-category">AI &amp; ML</span>
-                            </div>
-                            <span class="skill-card-pill">Applied ML</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Parsing unstructured financial descriptions and metadata into automated categories and recommenders.
-                        </p>
-                    </article>
+                    <!-- 7. JavaScript ES6+ -->
+                    <button type="button" class="reel-card reel-card--indigo" data-tool-index="6" aria-label="Inspect JavaScript ES6+ details">
+                        <span class="reel-card-tag">FRONTEND</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-js"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">JavaScript ES6+</span>
+                            <span class="reel-card-sub">Interactive logic, async flows &amp; DOM state</span>
+                        </span>
+                    </button>
 
-                    <!-- 8. Model Explainability -->
-                    <article class="skill-card" data-category="ai-ml">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--mint" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-explainability"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">Model Explainability</h3>
-                                <span class="skill-card-category">AI &amp; ML</span>
-                            </div>
-                            <span class="skill-card-pill">Production</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Evaluating feature importance, precision-recall tradeoffs, and transparent churn risk drivers.
-                        </p>
-                    </article>
+                    <!-- 8. HTML5 & CSS3 -->
+                    <button type="button" class="reel-card reel-card--obsidian" data-tool-index="7" aria-label="Inspect HTML5 and CSS3 details">
+                        <span class="reel-card-tag">FRONTEND</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-html-css"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">HTML5 &amp; CSS3</span>
+                            <span class="reel-card-sub">Responsive grids &amp; 3D hardware transforms</span>
+                        </span>
+                    </button>
 
-                    <!-- 9. JavaScript (ES6+) -->
-                    <article class="skill-card" data-category="fullstack-web">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--cyan" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-js"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">JavaScript (ES6+)</h3>
-                                <span class="skill-card-category">Full-Stack Web</span>
-                            </div>
-                            <span class="skill-card-pill">Frontend</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Interactive DOM logic, array data pipelines, smooth scroll physics, and client-side state.
-                        </p>
-                    </article>
+                    <!-- 9. WebGL2 & GLSL -->
+                    <button type="button" class="reel-card reel-card--teal" data-tool-index="8" aria-label="Inspect WebGL2 and GLSL details">
+                        <span class="reel-card-tag">INTERACTIVE</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-webgl"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">WebGL2 &amp; GLSL</span>
+                            <span class="reel-card-sub">Custom fragment shaders &amp; 60fps canvas</span>
+                        </span>
+                    </button>
 
-                    <!-- 10. HTML5 & Modern CSS -->
-                    <article class="skill-card" data-category="fullstack-web">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--cobalt" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-html-css"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">HTML5 &amp; Modern CSS</h3>
-                                <span class="skill-card-category">Full-Stack Web</span>
-                            </div>
-                            <span class="skill-card-pill">Frontend</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Semantic architecture, responsive CSS Grid/Flexbox layouts, and hardware-accelerated 3D transforms.
-                        </p>
-                    </article>
+                    <!-- 10. Git & AI Workflows -->
+                    <button type="button" class="reel-card reel-card--sage" data-tool-index="9" aria-label="Inspect Git and AI Workflows details">
+                        <span class="reel-card-tag">WORKFLOW</span>
+                        <span class="reel-card-emblem" aria-hidden="true">
+                            <svg class="reel-card-svg"><use href="#emblem-git-ai"></use></svg>
+                        </span>
+                        <span class="reel-card-footer">
+                            <span class="reel-card-title">Git &amp; AI Workflows</span>
+                            <span class="reel-card-sub">Worktrees, Conda &amp; prompt engineering</span>
+                        </span>
+                    </button>
+                </div>
 
-                    <!-- 11. WebGL2 & GLSL Shaders -->
-                    <article class="skill-card" data-category="fullstack-web">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--teal" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-webgl"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">WebGL2 &amp; GLSL Shaders</h3>
-                                <span class="skill-card-category">Full-Stack Web</span>
-                            </div>
-                            <span class="skill-card-pill">Interactive</span>
-                        </div>
-                        <p class="skill-card-body">
-                            Custom fragment shaders, pointer-driven uniform interpolation, and high-FPS canvas rendering.
-                        </p>
-                    </article>
+                <!-- Floating Circular "View" Cursor Follower -->
+                <div class="reel-cursor-badge" id="reelCursorBadge" aria-hidden="true">View</div>
+            </div>
 
-                    <!-- 12. Git, Worktrees & AI Workflows -->
-                    <article class="skill-card" data-category="workflows-tools">
-                        <div class="skill-card-header">
-                            <div class="skill-card-badge-icon skill-card-badge-icon--mint" aria-hidden="true">
-                                <svg class="skill-card-svg"><use href="#icon-git"></use></svg>
-                            </div>
-                            <div class="skill-card-meta">
-                                <h3 class="skill-card-title">Git, Worktrees &amp; AI Workflows</h3>
-                                <span class="skill-card-category">Workflows &amp; Tools</span>
-                            </div>
-                            <span class="skill-card-pill">Workflow</span>
+            <!-- Click-to-Inspect Dark-Glass Detail Drawer / Popover -->
+            <div class="reel-detail-wrap" id="reelDetailWrap" hidden>
+                <div class="reel-detail-card" id="reelDetailCard" role="region" aria-live="polite" aria-labelledby="reelDetailTitle">
+                    <div class="reel-detail-top">
+                        <div class="reel-detail-heading">
+                            <span class="reel-detail-tag" id="reelDetailTag">DATA &amp; ML</span>
+                            <h3 class="reel-detail-title" id="reelDetailTitle">Python</h3>
                         </div>
-                        <p class="skill-card-body">
-                            Isolated branch/worktree version control, Conda environments, and structured prompt engineering.
+                        <button type="button" class="reel-detail-close" id="reelDetailClose" aria-label="Close tool details">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <p class="reel-detail-desc" id="reelDetailDesc"></p>
+                    <div class="reel-detail-meta">
+                        <div class="reel-detail-group">
+                            <span class="reel-detail-label">Key Libraries &amp; Methods</span>
+                            <ul class="reel-detail-chips" id="reelDetailMethods" role="list"></ul>
+                        </div>
+                        <div class="reel-detail-group">
+                            <span class="reel-detail-label">Applied in Portfolio Projects</span>
+                            <ul class="reel-detail-projects" id="reelDetailProjects" role="list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom 4-Column Numbered Domain Pillars -->
+            <div class="reel-pillars" role="group" aria-label="Skill domain pillars">
+                <button type="button" class="reel-pillar" data-pillar-card="0">
+                    <span class="reel-pillar-num">&rarr; 01</span>
+                    <span class="reel-pillar-title">Data &amp; SQL</span>
+                </button>
+                <button type="button" class="reel-pillar" data-pillar-card="3">
+                    <span class="reel-pillar-num">&rarr; 02</span>
+                    <span class="reel-pillar-title">AI &amp; Machine Learning</span>
+                </button>
+                <button type="button" class="reel-pillar" data-pillar-card="6">
+                    <span class="reel-pillar-num">&rarr; 03</span>
+                    <span class="reel-pillar-title">Full-Stack Web</span>
+                </button>
+                <button type="button" class="reel-pillar" data-pillar-card="9">
+                    <span class="reel-pillar-num">&rarr; 04</span>
+                    <span class="reel-pillar-title">AI Workflows &amp; Git</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- About Me: Two-Column Editorial Split with Rising Numerals -->
+        <section id="about" class="about-numeral-section" aria-labelledby="about-heading">
+            <div class="about-split">
+                <!-- Left Column: Sticky Editorial Narrative -->
+                <div class="about-sticky">
+                    <p class="about-eyebrow">About Me</p>
+
+                    <h2 id="about-heading" class="about-headline">
+                        <span class="about-headline-line">Analytical rigor</span>
+                        <span class="about-headline-line">for intelligent web products</span>
+                    </h2>
+
+                    <div class="about-narrative">
+                        <p>
+                            I&rsquo;m <strong>Alejandro Bedoya Cuervo</strong>, a Data Analyst transitioning into Artificial Intelligence, Machine Learning Engineering, and Full-Stack Development through intensive hands-on training at <strong>Riwi</strong> and <strong>Codecademy</strong>.
                         </p>
-                    </article>
+                        <p>
+                            I take an end-to-end engineering approach&mdash;turning messy datasets and predictive models into clean, interactive applications backed by structured problem-solving, AI-assisted prototyping, and clear communication across global teams.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Continuously Scrolling Rows with Rising Numerals -->
+                <div class="about-numerals-col">
+                    <p class="numerals-micro-header">Languages &amp; Complementary Skills</p>
+
+                    <ol class="numeral-list" role="list">
+                        <li class="numeral-row">
+                            <div class="numeral-meta">
+                                <h3 class="numeral-title">Spanish &middot; Native</h3>
+                                <p class="numeral-detail">Primary working language, technical documentation &amp; stakeholder alignment</p>
+                            </div>
+                            <span class="numeral-value" aria-hidden="true">
+                                <span class="numeral-glyph">01</span>
+                            </span>
+                        </li>
+
+                        <li class="numeral-row">
+                            <div class="numeral-meta">
+                                <h3 class="numeral-title">English &middot; B2+ Proficiency</h3>
+                                <p class="numeral-detail">Upper-intermediate fluency for international engineering teams &amp; technical research</p>
+                            </div>
+                            <span class="numeral-value" aria-hidden="true">
+                                <span class="numeral-glyph">02</span>
+                            </span>
+                        </li>
+
+                        <li class="numeral-row">
+                            <div class="numeral-meta">
+                                <h3 class="numeral-title">French &middot; B1+ Proficiency</h3>
+                                <p class="numeral-detail">Intermediate conversational &amp; working proficiency across Francophone contexts</p>
+                            </div>
+                            <span class="numeral-value" aria-hidden="true">
+                                <span class="numeral-glyph">03</span>
+                            </span>
+                        </li>
+
+                        <li class="numeral-row">
+                            <div class="numeral-meta">
+                                <h3 class="numeral-title">Portuguese &middot; B1+ Proficiency</h3>
+                                <p class="numeral-detail">Intermediate cross-cultural communication &amp; regional collaboration</p>
+                            </div>
+                            <span class="numeral-value" aria-hidden="true">
+                                <span class="numeral-glyph">04</span>
+                            </span>
+                        </li>
+
+                        <li class="numeral-row">
+                            <div class="numeral-meta">
+                                <h3 class="numeral-title">Italian &middot; A1 Foundations</h3>
+                                <p class="numeral-detail">Active language learner driven by structured pattern recognition</p>
+                            </div>
+                            <span class="numeral-value" aria-hidden="true">
+                                <span class="numeral-glyph">05</span>
+                            </span>
+                        </li>
+
+                        <li class="numeral-row">
+                            <div class="numeral-meta">
+                                <h3 class="numeral-title">Data Storytelling &amp; Authoring</h3>
+                                <p class="numeral-detail">Translating ML outputs into clear decisions &middot; Published author of <em>The Martian Mandate</em></p>
+                            </div>
+                            <span class="numeral-value" aria-hidden="true">
+                                <span class="numeral-glyph">06</span>
+                            </span>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-white border-top py-4 mt-auto">
-        <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
-            <p class="text-secondary small mb-0">&copy; Alejandro Bedoya. All rights reserved.</p>
+    <footer id="contact" class="site-footer py-4 mt-auto">
+        <div class="site-footer-inner">
+            <p class="site-footer-copy mb-0">&copy; Alejandro Bedoya. All rights reserved.</p>
             <nav class="d-flex gap-2" aria-label="Contact links">
-                <a href="https://github.com/alejoia20257bedo-byte" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm px-3">
-                    My github
+                <a href="https://github.com/alejoia20257bedo-byte" target="_blank" rel="noopener noreferrer" class="site-footer-btn site-footer-btn--ghost">
+                    My GitHub
                 </a>
-                <a href="mailto:[EMAIL_ADDRESS]" class="btn btn-primary btn-sm px-3">
+                <a href="mailto:[EMAIL_ADDRESS]" class="site-footer-btn site-footer-btn--primary">
                     Text me
                 </a>
             </nav>
