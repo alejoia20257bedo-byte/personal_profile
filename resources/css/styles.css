@@ -4,7 +4,14 @@
     --brand-dark: #1e3a8a;
     --surface-subtle: #000000;
     --border-color: rgba(255, 255, 255, 0.1);
+    --in-oklab: ;
     scroll-padding-block-start: 72px;
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --in-oklab: in oklab;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -268,16 +275,17 @@ body {
 }
 
 /* ==========================================================================
-   Hero Header with Full-Bleed Portrait & Seamless Black Dissolve
+   Hero Header with Full Portrait & Seamless Black Dissolve
    ========================================================================== */
 header.hero-header {
   position: relative;
   overflow: hidden;
-  min-block-size: clamp(460px, 72svh, 660px);
+  min-block-size: min(calc(100vw * 3 / 2), clamp(520px, calc(100svh - 72px), 940px));
+  min-block-size: min(calc(100vw * 3 / 2), clamp(520px, calc(100dvh - 72px), 940px));
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: clamp(4.5rem, 10vh, 7rem);
+  padding-block: clamp(4.5rem, 10dvh, 7rem);
   background-color: #000000;
   color: #ffffff;
   text-align: center;
@@ -288,24 +296,72 @@ header.hero-header .hero-media {
   position: absolute;
   inset: 0;
   z-index: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
+header.hero-header .hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    50% 62% at 50% 42% var(--in-oklab),
+    rgba(214, 218, 224, 0.14) 0%,
+    transparent 100%
+  );
+}
+
 header.hero-header .hero-bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  position: relative;
+  inline-size: auto;
+  block-size: 100%;
+  max-inline-size: 100%;
+  object-fit: contain;
+  object-position: center bottom;
   display: block;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 13%,
+    #000000 85%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 13%,
+    #000000 85%,
+    transparent 100%
+  );
+}
+
+@supports (inline-size: 100cqi) {
+  header.hero-header .hero-bg-img {
+    inline-size: min(100cqi, calc(100cqb * 3744 / 5616));
+    block-size: auto;
+    aspect-ratio: 3744 / 5616;
+  }
+}
+
+@container (aspect-ratio <= 2 / 3) {
+  header.hero-header .hero-bg-img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 header.hero-header .hero-bg-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.45) 0%,
-    rgba(0, 0, 0, 0.62) 65%,
+    180deg var(--in-oklab),
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.28) 30%,
+    rgba(0, 0, 0, 0.54) 70%,
+    rgba(0, 0, 0, 0.84) 89%,
     #000000 100%
   );
 }
